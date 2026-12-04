@@ -1021,15 +1021,15 @@ button:focus-visible,
 }
 
 .footer-giant-type {
-  font-size: clamp(3rem, 11.5vw, 10.5rem);
+  font-size: clamp(2.15rem, 9.6vw, 8.75rem);
   font-weight: 900;
   line-height: 0.88;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--gery);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: 1.5rem 0;
+  padding: 1.4rem 0;
   overflow: hidden;
   white-space: nowrap;
 }
