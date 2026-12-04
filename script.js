@@ -287,15 +287,20 @@ if (copyEmailBtn && copyStatus) {
 
 renderWorkTable();
 
-const glassNav = document.getElementById("glassNav");
-const navLinks = document.querySelectorAll(".glass-nav-link[data-section]");
+/* =========================================================
+   HEADER SCROLL STATE & MOBILE MENU DRAWER
+   ========================================================= */
+const siteHeader = document.getElementById("siteHeader");
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+const navLinks = document.querySelectorAll(".desktop-nav .nav-link[data-section]");
 const trackedSections = Array.from(navLinks)
   .map((link) => document.getElementById(link.dataset.section))
   .filter(Boolean);
 
-function updateGlassNavbar() {
-  if (glassNav) {
-    glassNav.classList.toggle("is-scrolled", window.scrollY > 36);
+function updateSiteHeader() {
+  if (siteHeader) {
+    siteHeader.classList.toggle("scrolled", window.scrollY > 36);
   }
 
   const scrollMarker = window.scrollY + window.innerHeight * 0.32;
@@ -312,5 +317,32 @@ function updateGlassNavbar() {
   });
 }
 
-window.addEventListener("scroll", updateGlassNavbar, { passive: true });
-updateGlassNavbar();
+function setMobileMenuState(open) {
+  if (!menuToggle || !mobileMenu) return;
+  mobileMenu.classList.toggle("open", open);
+  menuToggle.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  mobileMenu.setAttribute("aria-hidden", String(!open));
+}
+
+if (menuToggle && mobileMenu) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.contains("open");
+    setMobileMenuState(!isOpen);
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenuState(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+      setMobileMenuState(false);
+    }
+  });
+}
+
+window.addEventListener("scroll", updateSiteHeader, { passive: true });
+updateSiteHeader();

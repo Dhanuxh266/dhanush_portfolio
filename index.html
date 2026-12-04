@@ -18,26 +18,48 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Floating 3-Column Header + Mobile Slide-Down Overlay -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand" aria-label="Dhanush Pallan Home">
+      <span>DHANUSH</span>
+      <span>PALLAN</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#work" class="nav-link" data-section="work">Projects</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#process" class="nav-link" data-section="process">Approach</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">
+      Let’s Talk <span>↗</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#work" class="mobile-nav-link">Projects</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#process" class="mobile-nav-link">Approach</a>
+    <a href="#contact" class="mobile-nav-link">Let’s Talk ↗</a>
+  </nav>
+
   <!-- Reference-Style Full-Bleed Editorial Hero -->
   <section id="top" class="hero-stage">
-    <!-- Top Glassmorphism Single-Line Wordmark + Sub-Nav -->
-    <header class="hero-header glass-nav" id="glassNav">
-      <div class="glass-nav-inner">
-        <a href="#top" class="hero-wordmark">dhanush pallan</a>
-
-        <nav class="hero-subnav" aria-label="Primary navigation">
-          <a href="#about" class="glass-nav-link" data-section="about">ABOUT</a>
-          <span class="nav-sq" aria-hidden="true"></span>
-          <a href="#work" class="glass-nav-link" data-section="work">PROJECTS</a>
-          <span class="nav-sq" aria-hidden="true"></span>
-          <a href="#skills" class="glass-nav-link" data-section="skills">SKILLS</a>
-          <span class="nav-sq" aria-hidden="true"></span>
-          <a href="#contact" class="glass-nav-link" data-section="contact">CONTACT</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Borderless Blended Center Portrait (portrait image) -->
+    <!-- Borderless Blended Center Portrait -->
     <div class="hero-portrait-layer" aria-hidden="true">
       <img
         src="assets/hero-portrait.jpeg"
