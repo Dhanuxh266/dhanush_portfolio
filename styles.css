@@ -1030,6 +1030,7 @@ button:focus-visible,
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 1.4rem 0;
+  text-align: center;
   overflow: hidden;
   white-space: nowrap;
 }
