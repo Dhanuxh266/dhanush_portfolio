@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; object-src 'none'; base-uri 'self';"
+  />
+  <title>DHANUSH PALLAN — Web, AI/ML & Computer Vision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reference-Style Full-Bleed Editorial Hero -->
+  <section id="top" class="hero-stage">
+    <!-- Top Glassmorphism Single-Line Wordmark + Sub-Nav -->
+    <header class="hero-header glass-nav" id="glassNav">
+      <div class="glass-nav-inner">
+        <a href="#top" class="hero-wordmark">dhanush pallan</a>
+
+        <nav class="hero-subnav" aria-label="Primary navigation">
+          <a href="#about" class="glass-nav-link" data-section="about">ABOUT</a>
+          <span class="nav-sq" aria-hidden="true"></span>
+          <a href="#work" class="glass-nav-link" data-section="work">PROJECTS</a>
+          <span class="nav-sq" aria-hidden="true"></span>
+          <a href="#skills" class="glass-nav-link" data-section="skills">SKILLS</a>
+          <span class="nav-sq" aria-hidden="true"></span>
+          <a href="#contact" class="glass-nav-link" data-section="contact">CONTACT</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Borderless Blended Center Portrait (portrait image) -->
+    <div class="hero-portrait-layer" aria-hidden="true">
+      <img
+        src="assets/hero-portrait.jpeg"
+        alt=""
+        class="hero-portrait-img"
+      />
+      <div class="hero-vignette"></div>
+    </div>
+
+    <!-- Asymmetric Editorial Typography Overlay -->
+    <div class="hero-overlay-grid">
+      <h1 class="hero-headline-left">
+        BUILDING<br />
+        WEB APPS<br />
+        THAT SCALE
+      </h1>
+
+      <div class="hero-mid-right">
+        <div class="hero-squares" aria-hidden="true">
+          <span></span><span></span>
+        </div>
+        <p class="hero-micro-copy">
+          BUILDING WEB & AI SYSTEMS<br />
+          BEYOND SURFACE AESTHETICS
+        </p>
+      </div>
+
+      <p class="hero-mid-left">
+        ENGINEERING INTERFACES THAT<br />
+        FEEL AS INTENTIONAL AS<br />
+        THEY PERFORM.
+      </p>
+
+      <div class="hero-bottom-left">
+        <p>
+          FOURTH-YEAR B.E. AI & DATA SCIENCE STUDENT (HONOURS IN CYBERSECURITY)
+          CRAFTING RESPONSIVE WEB PLATFORMS, ML PIPELINES, AND SECURE DIGITAL EXPERIENCES.
+        </p>
+      </div>
+
+      <h2 class="hero-headline-right">
+        TURNING<br />
+        COMPLEXITY<br />
+        INTO CLARITY
+      </h2>
+    </div>
+  </section>
+
+  <main>
+    <!-- About & Statement Section (With Blended Orange Kurta Portrait) -->
+    <section id="about" class="statement-section">
+      <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+      <div class="statement-header">
+        <h2 class="display-lg">
+          ENGINEERING SOFTWARE THAT FEELS AS SHARP AS IT IS RELIABLE.
+        </h2>
+      </div>
+
+      <div class="statement-grid">
+        <div class="about-portrait-blend">
+          <img
+            src="assets/about-kurta.jpeg"
+            alt="Dhanush Pallan portrait"
+            class="blended-photo kurta-photo"
+          />
+        </div>
+
+        <aside class="statement-bio">
+          <span class="mono-label">PROFILE & MENTORING</span>
+          <p>
+            Fourth-year Bachelor of Engineering student at Rizvi College of Engineering (Bandra, Mumbai)
+            specializing in Artificial Intelligence & Data Science with Honours in Cybersecurity (7.35 CGPA).
+          </p>
+          <p>
+            Hands-on across HTML5, CSS3, JavaScript, Python, Flask, SQLAlchemy, PostgreSQL/SQLite, Scikit-learn,
+            OpenCV, MediaPipe, and YOLOv8 — backed by 4+ years of teaching, mentoring, and structured problem-solving.
+          </p>
+          <a href="#work" class="bracket-link">[ EXPLORE SELECTED WORK ]</a>
+        </aside>
+
+        <div class="preview-cards">
+          <article class="preview-card" data-select-project="0" tabindex="0" role="button">
+            <div class="preview-visual preview-dark">
+              <span class="preview-tag">01 / AI + FLASK + LEAFLET</span>
+              <h3>MEGHDRISHTI</h3>
+              <p>Panchayat-Level Weather Intelligence & Early Warning</p>
+            </div>
+            <div class="preview-caption">
+              <span>RANDOM FOREST & XGBOOST ANALYTICS</span>
+              <span>↗</span>
+            </div>
+          </article>
+
+          <article class="preview-card" data-select-project="1" tabindex="0" role="button">
+            <div class="preview-visual preview-light">
+              <span class="preview-tag">02 / UI/UX + WEB SECURITY</span>
+              <h3>BLUSH & BUFF</h3>
+              <p>Responsive Beauty Service Web Platform</p>
+            </div>
+            <div class="preview-caption">
+              <span>CSP HEADERS, VALIDATION & WHATSAPP</span>
+              <span>↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Interactive Table -->
+    <section id="work" class="work-section">
+      <div class="work-header">
+        <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+        <h2 class="display-md">SELECTED WORK</h2>
+        <div class="filter-group" role="group" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+          <button type="button" class="filter-btn" data-filter="WEB">WEB & SECURITY</button>
+          <button type="button" class="filter-btn" data-filter="AI">AI / ML & VISION</button>
+        </div>
+      </div>
+
+      <div class="work-layout">
+        <div class="work-inspector" id="workInspector">
+          <div class="inspector-top">
+            <span class="mono-label" id="inspectorIndex">PROJECT 01 / 03</span>
+            <span class="mono-label" id="inspectorDomain">WEB • AI/ML • FLASK</span>
+          </div>
+          <h3 class="inspector-title" id="inspectorTitle">MEGHDRISHTI</h3>
+          <p class="inspector-subtitle" id="inspectorSubtitle">
+            AI-Powered Panchayat-Level Weather Intelligence & Early Warning System
+          </p>
+          <p class="inspector-desc" id="inspectorDesc"></p>
+          <div class="inspector-stack" id="inspectorStack"></div>
+          <div class="inspector-actions" id="inspectorActions"></div>
+        </div>
+
+        <div class="work-table-wrap">
+          <div class="work-table-head">
+            <span>PROJECT</span>
+            <span>DISCIPLINE</span>
+            <span>STATUS</span>
+          </div>
+          <ul class="work-index-list" id="workIndexList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crossing Kinetic Marquee Bands -->
+    <section class="marquee-stage" aria-label="Core engineering highlights">
+      <div class="marquee-band marquee-band-a">
+        <div class="marquee-track">
+          <span>TURNING COMPLEXITY INTO CLARITY</span>
+          <span>▪▪</span>
+          <span>PYTHON • JAVASCRIPT • FLASK • SQL</span>
+          <span>▪▪</span>
+          <span>SECURE WEB & AI SYSTEMS</span>
+          <span>▪▪</span>
+          <span>TURNING COMPLEXITY INTO CLARITY</span>
+          <span>▪▪</span>
+          <span>PYTHON • JAVASCRIPT • FLASK • SQL</span>
+          <span>▪▪</span>
+        </div>
+      </div>
+      <div class="marquee-band marquee-band-b">
+        <div class="marquee-track reverse">
+          <span>RESPONSIVE UI • REST APIS • POSTGRESQL</span>
+          <span>▪▪</span>
+          <span>OPENCV • MEDIAPIPE • YOLOV8</span>
+          <span>▪▪</span>
+          <span>CSP • RBAC • INPUT VALIDATION</span>
+          <span>▪▪</span>
+          <span>RESPONSIVE UI • REST APIS • POSTGRESQL</span>
+          <span>▪▪</span>
+          <span>OPENCV • MEDIAPIPE • YOLOV8</span>
+          <span>▪▪</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities & Education (With Borderless Blended Watch Crop) -->
+    <section id="skills" class="matrix-section">
+      <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+      <h2 class="display-md">CAPABILITIES & EDUCATION</h2>
+
+      <div class="capabilities-editorial-grid">
+        <!-- Left Borderless Blended Watch Image -->
+        <div class="watch-feature-wrap">
+          <img
+            src="assets/watch-crop.jpeg"
+            alt="Detail editorial photograph"
+            class="blended-photo watch-photo"
+          />
+          <div class="watch-caption-overlay">
+            <span class="mono-label">PRECISION & DISCIPLINE</span>
+            <p>Full-Stack Web Engineering, Applied AI/ML & Defensive Security</p>
+          </div>
+        </div>
+
+        <!-- Right Skills & Education Stack -->
+        <div class="capabilities-right">
+          <div class="skills-grid">
+            <div class="skill-col">
+              <h3>PROGRAMMING</h3>
+              <ul>
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+
+            <div class="skill-col">
+              <h3>WEB & UI/UX</h3>
+              <ul>
+                <li>HTML5 & CSS3</li>
+                <li>Responsive Web & UI/UX</li>
+                <li>Frontend & Flask Web Apps</li>
+              </ul>
+            </div>
+
+            <div class="skill-col">
+              <h3>BACKEND & DATA</h3>
+              <ul>
+                <li>Flask & SQLAlchemy</li>
+                <li>SQLite & PostgreSQL</li>
+                <li>API Integration, Auth & RBAC</li>
+              </ul>
+            </div>
+
+            <div class="skill-col">
+              <h3>SECURITY & AI</h3>
+              <ul>
+                <li>CSP, Secure Headers & Hashing</li>
+                <li>Input Validation & Access Control</li>
+                <li>Scikit-learn, OpenCV, MediaPipe, YOLOv8</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="credentials-strip">
+            <div class="credential-box">
+              <span class="mono-label">EDUCATION • 2023 – 2027</span>
+              <h4>B.E. — Artificial Intelligence & Data Science (Honours in Cybersecurity)</h4>
+              <p>Rizvi College of Engineering, Bandra, Mumbai • 7.35 CGPA</p>
+            </div>
+            <div class="credential-box">
+              <span class="mono-label">TEACHING & MENTORING</span>
+              <h4>4+ Years Teaching Experience</h4>
+              <p>Communication, problem-solving, mentoring, presentation & time management</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Approach Strip -->
+    <section id="process" class="process-section">
+      <div class="process-top">
+        <div>
+          <span class="mono-label">HOW I BUILD</span>
+          <h2 class="display-md">ENGINEERING APPROACH</h2>
+          <a href="#contact" class="bracket-link">[ WORK WITH ME ]</a>
+        </div>
+        <p class="process-intro">
+          A practical workflow combining clean interface structure, reliable data pipelines, defensive web security,
+          and clear technical communication.
+        </p>
+      </div>
+
+      <div class="process-cards">
+        <div class="process-card" data-pillar="0" tabindex="0" role="button" aria-pressed="false">
+          <div class="process-art art-grid"><span>▪▪</span></div>
+          <p class="process-label">RESPONSIVE & CLEAR UI</p>
+        </div>
+        <div class="process-card" data-pillar="1" tabindex="0" role="button" aria-pressed="false">
+          <div class="process-art art-waves"><span>▪▪</span></div>
+          <p class="process-label">DATA & ML PIPELINES</p>
+        </div>
+        <div class="process-card" data-pillar="2" tabindex="0" role="button" aria-pressed="false">
+          <div class="process-art art-lines"><span>▪▪</span></div>
+          <p class="process-label">DEFENSIVE WEB SECURITY</p>
+        </div>
+        <div class="process-card" data-pillar="3" tabindex="0" role="button" aria-pressed="false">
+          <div class="process-art art-diag"><span>▪▪</span></div>
+          <p class="process-label">MENTORING & CLARITY</p>
+        </div>
+      </div>
+      <div class="process-detail-bar" id="processDetailBar">
+        Click any card above to inspect how it shapes my projects.
+      </div>
+    </section>
+  </main>
+
+  <!-- Monochrome Footer & Contact -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-top-grid">
+      <div class="footer-brand-col">
+        <p class="footer-thanks">THANK YOU FOR VISITING.</p>
+        <p class="footer-sub">Open to web development, full-stack/backend, and AI/ML opportunities.</p>
+        <div class="contact-actions">
+          <button type="button" class="pill-btn" id="copyEmailBtn" data-email="dhanushstn266@gmail.com">
+            COPY EMAIL: DHANUSHSTN266@GMAIL.COM
+          </button>
+          <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+        </div>
+        <p class="contact-meta">
+          +91 7208266424 • Kandivali (W), Mumbai
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="mono-label">NAVIGATION</span>
+        <a href="#top">[ HOME ]</a>
+        <a href="#about">[ ABOUT ]</a>
+        <a href="#work">[ PROJECTS ]</a>
+        <a href="#skills">[ SKILLS ]</a>
+        <a href="#process">[ APPROACH ]</a>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="mono-label">PROFILES & LIVE</span>
+        <a href="https://github.com/DHANUXH266" target="_blank" rel="noopener noreferrer">[ GITHUB: DHANUXH266 ]</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">[ LINKEDIN: DHANUSH PALLAN ]</a>
+        <a href="https://meghdrishti-nine.vercel.app" target="_blank" rel="noopener noreferrer">[ MEGHDRISHTI LIVE ]</a>
+        <a href="https://blush-and-buff.vercel.app/" target="_blank" rel="noopener noreferrer">[ BLUSH & BUFF LIVE ]</a>
+      </div>
+    </div>
+
+    <div class="footer-giant-type" aria-hidden="true">
+      DHANUSH PALLAN
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 DHANUSH PALLAN. ALL RIGHTS RESERVED.</span>
+      <span>KANDIVALI (W), MUMBAI</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

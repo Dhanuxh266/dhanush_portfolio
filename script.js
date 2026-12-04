@@ -1,0 +1,316 @@
+const PROJECTS = [
+  {
+    id: 0,
+    index: "PROJECT 01 / 03",
+    name: "MEGHDRISHTI",
+    category: "AI",
+    domainLabel: "WEB • AI/ML • FLASK",
+    subtitle: "AI-Powered Panchayat-Level Weather Intelligence & Early Warning System",
+    status: "LIVE",
+    description:
+      "Delivers localized weather intelligence and early warning insights at the panchayat level by combining Flask backend services, interactive Leaflet/OpenStreetMap visualizations, and machine learning risk analytics.",
+    stack: [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Random Forest",
+      "XGBoost",
+      "Leaflet",
+      "OpenStreetMap",
+      "REST APIs",
+      "PostgreSQL/SQLite",
+      "Vercel"
+    ],
+    liveUrl: "https://meghdrishti-nine.vercel.app",
+    githubUrl: "https://github.com/DHANUXH266"
+  },
+  {
+    id: 1,
+    index: "PROJECT 02 / 03",
+    name: "BLUSH AND BUFF",
+    category: "WEB",
+    domainLabel: "FRONTEND • UI/UX • SECURITY",
+    subtitle: "Responsive Beauty Service Web Platform",
+    status: "LIVE",
+    description:
+      "Responsive web platform crafted with clean UI/UX, client-side validation, Content Security Policy (CSP) and web security practices, and direct WhatsApp integration.",
+    stack: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive Web Design",
+      "UI/UX",
+      "Client-Side Validation",
+      "CSP",
+      "Web Security",
+      "WhatsApp Integration",
+      "Vercel",
+      "Git"
+    ],
+    liveUrl: "https://blush-and-buff.vercel.app/",
+    githubUrl: "https://github.com/DHANUXH266"
+  },
+  {
+    id: 2,
+    index: "PROJECT 03 / 03",
+    name: "SMARTPROCTOR",
+    category: "AI",
+    domainLabel: "COMPUTER VISION • PYTHON",
+    subtitle: "AI-Based Exam Monitoring System",
+    status: "BUILD",
+    description:
+      "Real-time exam monitoring system using computer vision and object detection pipelines to assist with proctoring workflows through a desktop PyQt6 interface.",
+    stack: [
+      "Python",
+      "OpenCV",
+      "MediaPipe",
+      "YOLOv8",
+      "Ultralytics",
+      "PyQt6",
+      "NumPy",
+      "Computer Vision",
+      "Object Detection"
+    ],
+    liveUrl: "",
+    githubUrl: "https://github.com/DHANUXH266"
+  }
+];
+
+const APPROACH_NOTES = [
+  "RESPONSIVE & CLEAR UI: Building clean, mobile-friendly interfaces in HTML, CSS, JavaScript, and Flask that prioritize readability and fast interactions.",
+  "DATA & ML PIPELINES: Pairing structured SQL/SQLAlchemy data layers with Scikit-learn, Random Forest, XGBoost, and OpenCV/MediaPipe/YOLOv8.",
+  "DEFENSIVE WEB SECURITY: Applying input validation, Content Security Policy (CSP), secure headers, password hashing, and role-based access control.",
+  "MENTORING & CLARITY: Drawing on 4+ years of teaching experience to document systems clearly, debug methodically, and communicate with teams."
+];
+
+let activeProjectId = 0;
+let activeFilter = "ALL";
+
+const workIndexList = document.getElementById("workIndexList");
+const inspectorIndex = document.getElementById("inspectorIndex");
+const inspectorDomain = document.getElementById("inspectorDomain");
+const inspectorTitle = document.getElementById("inspectorTitle");
+const inspectorSubtitle = document.getElementById("inspectorSubtitle");
+const inspectorDesc = document.getElementById("inspectorDesc");
+const inspectorStack = document.getElementById("inspectorStack");
+const inspectorActions = document.getElementById("inspectorActions");
+
+function isSafeExternalUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return false;
+  try {
+    const parsed = new URL(rawUrl, window.location.origin);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function createExternalLink(href, label) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "action-link";
+  link.textContent = label;
+  return link;
+}
+
+function renderInspector(project) {
+  if (!project) return;
+
+  inspectorIndex.textContent = project.index;
+  inspectorDomain.textContent = project.domainLabel;
+  inspectorTitle.textContent = project.name;
+  inspectorSubtitle.textContent = project.subtitle;
+  inspectorDesc.textContent = project.description;
+
+  inspectorStack.replaceChildren();
+  project.stack.forEach((tech) => {
+    const chip = document.createElement("span");
+    chip.className = "stack-chip";
+    chip.textContent = tech;
+    inspectorStack.appendChild(chip);
+  });
+
+  inspectorActions.replaceChildren();
+  if (isSafeExternalUrl(project.liveUrl)) {
+    inspectorActions.appendChild(createExternalLink(project.liveUrl, "VISIT LIVE DEPLOYMENT ↗"));
+  } else {
+    const desktopBadge = document.createElement("span");
+    desktopBadge.className = "stack-chip";
+    desktopBadge.textContent = "DESKTOP / LOCAL PYTHON APP";
+    inspectorActions.appendChild(desktopBadge);
+  }
+
+  if (isSafeExternalUrl(project.githubUrl)) {
+    inspectorActions.appendChild(createExternalLink(project.githubUrl, "GITHUB @DHANUXH266 ↗"));
+  }
+}
+
+function renderWorkTable() {
+  const filtered =
+    activeFilter === "ALL"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeFilter);
+
+  if (!filtered.some((p) => p.id === activeProjectId) && filtered.length > 0) {
+    activeProjectId = filtered[0].id;
+  }
+
+  workIndexList.replaceChildren();
+
+  filtered.forEach((project) => {
+    const li = document.createElement("li");
+    li.className = project.id === activeProjectId ? "work-row active" : "work-row";
+    li.dataset.id = String(project.id);
+    li.tabIndex = 0;
+
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "work-row-name";
+    nameSpan.textContent = project.name;
+
+    const metaSpan = document.createElement("span");
+    metaSpan.className = "work-row-meta";
+    metaSpan.textContent = project.domainLabel;
+
+    const statusSpan = document.createElement("span");
+    statusSpan.className = "work-row-status";
+    statusSpan.textContent = project.status;
+
+    li.append(nameSpan, metaSpan, statusSpan);
+
+    const selectRow = () => {
+      activeProjectId = project.id;
+      const selected = PROJECTS.find((p) => p.id === activeProjectId);
+      if (selected) {
+        renderInspector(selected);
+        renderWorkTable();
+      }
+    };
+
+    li.addEventListener("click", selectRow);
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectRow();
+      }
+    });
+
+    workIndexList.appendChild(li);
+  });
+
+  const current = PROJECTS.find((p) => p.id === activeProjectId) || filtered[0];
+  if (current) {
+    renderInspector(current);
+  }
+}
+
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter || "ALL";
+    renderWorkTable();
+  });
+});
+
+document.querySelectorAll(".preview-card[data-select-project]").forEach((card) => {
+  const triggerSelect = () => {
+    activeProjectId = Number(card.dataset.selectProject);
+    activeFilter = "ALL";
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.filter === "ALL");
+    });
+    renderWorkTable();
+    const workEl = document.getElementById("work");
+    if (workEl) {
+      workEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  card.addEventListener("click", triggerSelect);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      triggerSelect();
+    }
+  });
+});
+
+const processDetailBar = document.getElementById("processDetailBar");
+const processCards = document.querySelectorAll(".process-card");
+
+processCards.forEach((card) => {
+  const selectPillar = () => {
+    const idx = Number(card.dataset.pillar);
+    processCards.forEach((c) => {
+      const isSelected = c === card;
+      c.classList.toggle("is-selected", isSelected);
+      c.setAttribute("aria-pressed", String(isSelected));
+    });
+    if (processDetailBar) {
+      processDetailBar.textContent = APPROACH_NOTES[idx] || "";
+    }
+  };
+
+  card.addEventListener("click", selectPillar);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectPillar();
+    }
+  });
+});
+
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+const copyStatus = document.getElementById("copyStatus");
+if (copyEmailBtn && copyStatus) {
+  copyEmailBtn.addEventListener("click", async () => {
+    const email = copyEmailBtn.dataset.email || "";
+    try {
+      await navigator.clipboard.writeText(email);
+      copyStatus.textContent = "COPIED TO CLIPBOARD";
+    } catch {
+      copyStatus.textContent = email;
+    }
+    setTimeout(() => {
+      copyStatus.textContent = "";
+    }, 2500);
+  });
+}
+
+renderWorkTable();
+
+const glassNav = document.getElementById("glassNav");
+const navLinks = document.querySelectorAll(".glass-nav-link[data-section]");
+const trackedSections = Array.from(navLinks)
+  .map((link) => document.getElementById(link.dataset.section))
+  .filter(Boolean);
+
+function updateGlassNavbar() {
+  if (glassNav) {
+    glassNav.classList.toggle("is-scrolled", window.scrollY > 36);
+  }
+
+  const scrollMarker = window.scrollY + window.innerHeight * 0.32;
+  let currentId = "";
+
+  trackedSections.forEach((sec) => {
+    if (sec.offsetTop <= scrollMarker) {
+      currentId = sec.id;
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.dataset.section === currentId);
+  });
+}
+
+window.addEventListener("scroll", updateGlassNavbar, { passive: true });
+updateGlassNavbar();
