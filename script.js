@@ -319,36 +319,13 @@ renderWorkTable();
 /* =========================================================
    HOVER + TAP BLUR-REVEAL CONTROLLER (SKILLS & WORKFLOW)
    ========================================================= */
-function initBlurRevealGroup(container, itemSelector, triggerSelector, options = {}) {
+function initBlurRevealGroup(container, itemSelector, triggerSelector) {
   if (!container) return;
 
-  const hoverCloseDelayMs = options.hoverCloseDelayMs || 0;
   const items = Array.from(container.querySelectorAll(itemSelector));
   let hoveredIdx = null;
   let pinnedIdx = null;
   let lastPointerType = "";
-  let hoverCloseTimer = null;
-
-  function clearHoverCloseTimer() {
-    if (hoverCloseTimer !== null) {
-      clearTimeout(hoverCloseTimer);
-      hoverCloseTimer = null;
-    }
-  }
-
-  function scheduleHoverClose() {
-    clearHoverCloseTimer();
-    if (hoverCloseDelayMs <= 0) {
-      hoveredIdx = null;
-      syncState();
-      return;
-    }
-    hoverCloseTimer = setTimeout(() => {
-      hoverCloseTimer = null;
-      hoveredIdx = null;
-      syncState();
-    }, hoverCloseDelayMs);
-  }
 
   function syncState() {
     const activeIdx = hoveredIdx !== null ? hoveredIdx : pinnedIdx;
@@ -370,7 +347,6 @@ function initBlurRevealGroup(container, itemSelector, triggerSelector, options =
 
     item.addEventListener("pointerenter", (e) => {
       if (e.pointerType !== "mouse") return;
-      clearHoverCloseTimer();
       hoveredIdx = idx;
       syncState();
     });
@@ -378,7 +354,8 @@ function initBlurRevealGroup(container, itemSelector, triggerSelector, options =
     item.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "mouse") return;
       if (hoveredIdx === idx) {
-        scheduleHoverClose();
+        hoveredIdx = null;
+        syncState();
       }
     });
 
@@ -387,7 +364,6 @@ function initBlurRevealGroup(container, itemSelector, triggerSelector, options =
     });
 
     trigger.addEventListener("click", () => {
-      clearHoverCloseTimer();
       if (lastPointerType === "mouse") {
         if (pinnedIdx === idx) {
           pinnedIdx = null;
@@ -408,13 +384,13 @@ function initBlurRevealGroup(container, itemSelector, triggerSelector, options =
   container.addEventListener("pointerleave", (e) => {
     if (e.pointerType !== "mouse") return;
     if (hoveredIdx !== null) {
-      scheduleHoverClose();
+      hoveredIdx = null;
+      syncState();
     }
   });
 
   document.addEventListener("click", (e) => {
     if (pinnedIdx !== null && !container.contains(e.target)) {
-      clearHoverCloseTimer();
       pinnedIdx = null;
       hoveredIdx = null;
       syncState();
@@ -423,7 +399,6 @@ function initBlurRevealGroup(container, itemSelector, triggerSelector, options =
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && (pinnedIdx !== null || hoveredIdx !== null)) {
-      clearHoverCloseTimer();
       pinnedIdx = null;
       hoveredIdx = null;
       syncState();
@@ -432,9 +407,7 @@ function initBlurRevealGroup(container, itemSelector, triggerSelector, options =
 }
 
 initBlurRevealGroup(document.getElementById("skillsAccordion"), ".skill-row", ".skill-trigger");
-initBlurRevealGroup(document.getElementById("workflowTrack"), ".workflow-step", ".workflow-trigger", {
-  hoverCloseDelayMs: 500
-});
+initBlurRevealGroup(document.getElementById("workflowTrack"), ".workflow-step", ".workflow-trigger");
 
 /* =========================================================
    HEADER SCROLL STATE & MOBILE MENU DRAWER
