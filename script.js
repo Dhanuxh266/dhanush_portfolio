@@ -487,7 +487,7 @@ function updateSiteHeader() {
           siteHeader.classList.add("is-hidden");
           headerHideTimer = null;
         },
-        reduceMotion ? 0 : 240
+        reduceMotion ? 0 : 200
       );
     }
   } else if (delta < -6) {
@@ -502,7 +502,7 @@ function updateSiteHeader() {
           siteHeader.classList.add("is-compact", "scrolled");
           headerRevealTimer = null;
         },
-        reduceMotion ? 0 : 250
+        reduceMotion ? 0 : 180
       );
     }
   } else if (currentY > 80 && (headerDirection === "top" || headerDirection === "footer")) {
