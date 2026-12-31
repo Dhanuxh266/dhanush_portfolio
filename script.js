@@ -349,6 +349,96 @@ if (copyEmailBtn && copyStatus) {
 renderWorkTable();
 
 /* =========================================================
+   SKILLS ACCORDION (DESKTOP HOVER + MOBILE TAP + BLUR)
+   ========================================================= */
+const skillsAccordion = document.getElementById("skillsAccordion");
+
+if (skillsAccordion) {
+  const skillRows = Array.from(skillsAccordion.querySelectorAll(".skill-row"));
+  let hoveredSkillIdx = null;
+  let pinnedSkillIdx = null;
+  let lastPointerType = "";
+
+  function syncSkillsAccordion() {
+    const activeIdx = hoveredSkillIdx !== null ? hoveredSkillIdx : pinnedSkillIdx;
+    skillsAccordion.classList.toggle("has-active", activeIdx !== null);
+
+    skillRows.forEach((row, idx) => {
+      const isActive = idx === activeIdx;
+      row.classList.toggle("is-active", isActive);
+      const trigger = row.querySelector(".skill-trigger");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", String(isActive));
+      }
+    });
+  }
+
+  skillRows.forEach((row, idx) => {
+    const trigger = row.querySelector(".skill-trigger");
+    if (!trigger) return;
+
+    row.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hoveredSkillIdx = idx;
+      syncSkillsAccordion();
+    });
+
+    row.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      if (hoveredSkillIdx === idx) {
+        hoveredSkillIdx = null;
+        syncSkillsAccordion();
+      }
+    });
+
+    trigger.addEventListener("pointerdown", (e) => {
+      lastPointerType = e.pointerType || "";
+    });
+
+    trigger.addEventListener("click", () => {
+      if (lastPointerType === "mouse") {
+        if (pinnedSkillIdx === idx) {
+          pinnedSkillIdx = null;
+          hoveredSkillIdx = null;
+        } else {
+          pinnedSkillIdx = idx;
+        }
+      } else {
+        pinnedSkillIdx = pinnedSkillIdx === idx ? null : idx;
+        hoveredSkillIdx = null;
+      }
+
+      lastPointerType = "";
+      syncSkillsAccordion();
+    });
+  });
+
+  skillsAccordion.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (hoveredSkillIdx !== null) {
+      hoveredSkillIdx = null;
+      syncSkillsAccordion();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (pinnedSkillIdx !== null && !skillsAccordion.contains(e.target)) {
+      pinnedSkillIdx = null;
+      hoveredSkillIdx = null;
+      syncSkillsAccordion();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && (pinnedSkillIdx !== null || hoveredSkillIdx !== null)) {
+      pinnedSkillIdx = null;
+      hoveredSkillIdx = null;
+      syncSkillsAccordion();
+    }
+  });
+}
+
+/* =========================================================
    HEADER SCROLL STATE & MOBILE MENU DRAWER
    ========================================================= */
 const siteHeader = document.getElementById("siteHeader");

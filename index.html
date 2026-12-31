@@ -226,77 +226,120 @@
       </div>
     </section>
 
-    <!-- Capabilities & Education (With Borderless Blended Watch Crop) -->
+    <!-- Capabilities & Education -->
     <section id="skills" class="matrix-section">
-      <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
-      <h2 class="display-md">CAPABILITIES & EDUCATION</h2>
-
-      <div class="capabilities-editorial-grid">
-        <!-- Left Borderless Blended Watch Image -->
-        <div class="watch-feature-wrap">
-          <img
-            src="assets/watch-crop.jpeg"
-            alt="Detail editorial photograph"
-            class="blended-photo watch-photo"
-          />
-          <div class="watch-caption-overlay">
-            <span class="mono-label">PRECISION & DISCIPLINE</span>
-            <p>Full-Stack Web Engineering, Applied AI/ML & Defensive Security</p>
-          </div>
+      <div class="skills-head">
+        <div>
+          <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+          <h2 class="display-md">CAPABILITIES & EDUCATION</h2>
         </div>
+        <span class="mono-label skills-hint">HOVER OR TAP A SKILL TO INSPECT</span>
+      </div>
 
-        <!-- Right Skills & Education Stack -->
-        <div class="capabilities-right">
-          <div class="skills-grid">
-            <div class="skill-col">
-              <h3>PROGRAMMING</h3>
-              <ul>
-                <li>Python</li>
-                <li>JavaScript</li>
-                <li>SQL</li>
-              </ul>
-            </div>
-
-            <div class="skill-col">
-              <h3>WEB & UI/UX</h3>
-              <ul>
-                <li>HTML5 & CSS3</li>
-                <li>Responsive Web & UI/UX</li>
-                <li>Frontend & Flask Web Apps</li>
-              </ul>
-            </div>
-
-            <div class="skill-col">
-              <h3>BACKEND & DATA</h3>
-              <ul>
-                <li>Flask & SQLAlchemy</li>
-                <li>SQLite & PostgreSQL</li>
-                <li>API Integration, Auth & RBAC</li>
-              </ul>
-            </div>
-
-            <div class="skill-col">
-              <h3>SECURITY & AI</h3>
-              <ul>
-                <li>CSP, Secure Headers & Hashing</li>
-                <li>Input Validation & Access Control</li>
-                <li>Scikit-learn, OpenCV, MediaPipe, YOLOv8</li>
-              </ul>
+      <div class="skills-accordion" id="skillsAccordion">
+        <article class="skill-row" data-skill-index="0">
+          <button
+            type="button"
+            class="skill-trigger"
+            id="skillBtn0"
+            aria-expanded="false"
+            aria-controls="skillPanel0"
+          >
+            <span class="skill-header-left">
+              <span class="skill-index">01</span>
+              <span class="skill-title">LANGUAGES</span>
+            </span>
+            <span class="skill-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="skill-panel" id="skillPanel0" role="region" aria-labelledby="skillBtn0">
+            <div class="skill-panel-inner">
+              <p class="skill-sentence">
+                I write application logic, interactive frontends, and structured database queries using Python, JavaScript, SQL, HTML, and CSS.
+              </p>
             </div>
           </div>
+        </article>
 
-          <div class="credentials-strip">
-            <div class="credential-box">
-              <span class="mono-label">EDUCATION • 2023 – 2027</span>
-              <h4>B.E. — Artificial Intelligence & Data Science (Honours in Cybersecurity)</h4>
-              <p>Rizvi College of Engineering, Bandra, Mumbai • 7.35 CGPA</p>
-            </div>
-            <div class="credential-box">
-              <span class="mono-label">TEACHING & MENTORING</span>
-              <h4>4+ Years Teaching Experience</h4>
-              <p>Communication, problem-solving, mentoring, presentation & time management</p>
+        <article class="skill-row" data-skill-index="1">
+          <button
+            type="button"
+            class="skill-trigger"
+            id="skillBtn1"
+            aria-expanded="false"
+            aria-controls="skillPanel1"
+          >
+            <span class="skill-header-left">
+              <span class="skill-index">02</span>
+              <span class="skill-title">FRAMEWORKS &amp; ML LIBRARIES</span>
+            </span>
+            <span class="skill-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="skill-panel" id="skillPanel1" role="region" aria-labelledby="skillBtn1">
+            <div class="skill-panel-inner">
+              <p class="skill-sentence">
+                I build server-side web applications and predictive machine learning pipelines with Flask, Scikit-learn, Random Forest, XGBoost, Pandas, and NumPy, alongside computer vision workflows in OpenCV, MediaPipe, and YOLOv8.
+              </p>
             </div>
           </div>
+        </article>
+
+        <article class="skill-row" data-skill-index="2">
+          <button
+            type="button"
+            class="skill-trigger"
+            id="skillBtn2"
+            aria-expanded="false"
+            aria-controls="skillPanel2"
+          >
+            <span class="skill-header-left">
+              <span class="skill-index">03</span>
+              <span class="skill-title">DATABASES, TOOLS &amp; CLOUD</span>
+            </span>
+            <span class="skill-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="skill-panel" id="skillPanel2" role="region" aria-labelledby="skillBtn2">
+            <div class="skill-panel-inner">
+              <p class="skill-sentence">
+                I manage relational data, payments, version control, and zero-downtime deployments across PostgreSQL, SQLite, Supabase, Razorpay API, Git, GitHub, and Vercel.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="skill-row" data-skill-index="3">
+          <button
+            type="button"
+            class="skill-trigger"
+            id="skillBtn3"
+            aria-expanded="false"
+            aria-controls="skillPanel3"
+          >
+            <span class="skill-header-left">
+              <span class="skill-index">04</span>
+              <span class="skill-title">REST APIS &amp; WEB SECURITY</span>
+            </span>
+            <span class="skill-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="skill-panel" id="skillPanel3" role="region" aria-labelledby="skillBtn3">
+            <div class="skill-panel-inner">
+              <p class="skill-sentence">
+                I engineer resilient REST APIs hardened with Content Security Policy (CSP) headers, parameterized queries, password hashing, input validation, and role-based access control.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="credentials-strip">
+        <div class="credential-box">
+          <span class="mono-label">EDUCATION • 2023 – 2027</span>
+          <h4>B.E. — Artificial Intelligence & Data Science (Honours in Cybersecurity)</h4>
+          <p>Rizvi College of Engineering, Bandra, Mumbai • 7.35 CGPA</p>
+        </div>
+        <div class="credential-box">
+          <span class="mono-label">TEACHING & MENTORING</span>
+          <h4>4+ Years Teaching Experience</h4>
+          <p>Communication, problem-solving, mentoring, presentation & time management</p>
         </div>
       </div>
     </section>
