@@ -344,7 +344,7 @@
       </div>
     </section>
 
-    <!-- Engineering Approach Strip -->
+    <!-- Engineering Approach Animated Workflow -->
     <section id="process" class="process-section">
       <div class="process-top">
         <div>
@@ -353,31 +353,110 @@
           <a href="#contact" class="bracket-link">[ WORK WITH ME ]</a>
         </div>
         <p class="process-intro">
-          A practical workflow combining clean interface structure, reliable data pipelines, defensive web security,
-          and clear technical communication.
+          A continuous workflow from interface clarity to defensive security—hover or tap any stage to inspect.
         </p>
       </div>
 
-      <div class="process-cards">
-        <div class="process-card" data-pillar="0" tabindex="0" role="button" aria-pressed="false">
-          <div class="process-art art-grid"><span>▪▪</span></div>
-          <p class="process-label">RESPONSIVE & CLEAR UI</p>
+      <div class="workflow-track" id="workflowTrack">
+        <div class="workflow-rail" aria-hidden="true">
+          <span class="workflow-pulse"></span>
         </div>
-        <div class="process-card" data-pillar="1" tabindex="0" role="button" aria-pressed="false">
-          <div class="process-art art-waves"><span>▪▪</span></div>
-          <p class="process-label">DATA & ML PIPELINES</p>
-        </div>
-        <div class="process-card" data-pillar="2" tabindex="0" role="button" aria-pressed="false">
-          <div class="process-art art-lines"><span>▪▪</span></div>
-          <p class="process-label">DEFENSIVE WEB SECURITY</p>
-        </div>
-        <div class="process-card" data-pillar="3" tabindex="0" role="button" aria-pressed="false">
-          <div class="process-art art-diag"><span>▪▪</span></div>
-          <p class="process-label">MENTORING & CLARITY</p>
-        </div>
-      </div>
-      <div class="process-detail-bar" id="processDetailBar">
-        Tap any card above to inspect how it shapes my projects.
+
+        <article class="workflow-step" data-step="0">
+          <span class="workflow-node" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="workflow-trigger"
+            id="workflowBtn0"
+            aria-expanded="false"
+            aria-controls="workflowPanel0"
+          >
+            <span class="workflow-step-meta">
+              <span class="workflow-index">01 / FLOW</span>
+              <span class="workflow-title">RESPONSIVE &amp; CLEAR UI</span>
+            </span>
+            <span class="workflow-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="workflow-panel" id="workflowPanel0" role="region" aria-labelledby="workflowBtn0">
+            <div class="workflow-panel-inner">
+              <p class="workflow-sentence">
+                Designing clean, mobile-friendly interfaces in HTML, CSS, JavaScript, and Flask that prioritize readability and fast interactions.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="workflow-step" data-step="1">
+          <span class="workflow-node" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="workflow-trigger"
+            id="workflowBtn1"
+            aria-expanded="false"
+            aria-controls="workflowPanel1"
+          >
+            <span class="workflow-step-meta">
+              <span class="workflow-index">02 / FLOW</span>
+              <span class="workflow-title">DATA &amp; ML PIPELINES</span>
+            </span>
+            <span class="workflow-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="workflow-panel" id="workflowPanel1" role="region" aria-labelledby="workflowBtn1">
+            <div class="workflow-panel-inner">
+              <p class="workflow-sentence">
+                Connecting structured PostgreSQL, Supabase, and SQLAlchemy data layers with Scikit-learn, Random Forest, XGBoost, and OpenCV, MediaPipe, and YOLOv8.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="workflow-step" data-step="2">
+          <span class="workflow-node" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="workflow-trigger"
+            id="workflowBtn2"
+            aria-expanded="false"
+            aria-controls="workflowPanel2"
+          >
+            <span class="workflow-step-meta">
+              <span class="workflow-index">03 / FLOW</span>
+              <span class="workflow-title">DEFENSIVE WEB SECURITY</span>
+            </span>
+            <span class="workflow-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="workflow-panel" id="workflowPanel2" role="region" aria-labelledby="workflowBtn2">
+            <div class="workflow-panel-inner">
+              <p class="workflow-sentence">
+                Hardening endpoints and sessions with Content Security Policy (CSP) headers, parameterized queries, input validation, password hashing, and role-based access control.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="workflow-step" data-step="3">
+          <span class="workflow-node" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="workflow-trigger"
+            id="workflowBtn3"
+            aria-expanded="false"
+            aria-controls="workflowPanel3"
+          >
+            <span class="workflow-step-meta">
+              <span class="workflow-index">04 / FLOW</span>
+              <span class="workflow-title">MENTORING &amp; CLARITY</span>
+            </span>
+            <span class="workflow-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="workflow-panel" id="workflowPanel3" role="region" aria-labelledby="workflowBtn3">
+            <div class="workflow-panel-inner">
+              <p class="workflow-sentence">
+                Drawing on 4+ years of teaching experience to document systems clearly, debug methodically, and ship reliable software with teams.
+              </p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </main>

@@ -133,13 +133,6 @@ const PROJECTS = [
   }
 ];
 
-const APPROACH_NOTES = [
-  "RESPONSIVE & CLEAR UI: Building clean, mobile-friendly interfaces in HTML, CSS, JavaScript, and Flask that prioritize readability and fast interactions.",
-  "DATA & ML PIPELINES: Pairing structured SQL/SQLAlchemy data layers with Scikit-learn, Random Forest, XGBoost, and OpenCV/MediaPipe/YOLOv8.",
-  "DEFENSIVE WEB SECURITY: Applying input validation, Content Security Policy (CSP), secure headers, password hashing, and role-based access control.",
-  "MENTORING & CLARITY: Drawing on 4+ years of teaching experience to document systems clearly, debug methodically, and communicate with teams."
-];
-
 let activeProjectId = 0;
 let activeFilter = "ALL";
 
@@ -304,31 +297,6 @@ document.querySelectorAll(".preview-card[data-select-project]").forEach((card) =
   });
 });
 
-const processDetailBar = document.getElementById("processDetailBar");
-const processCards = document.querySelectorAll(".process-card");
-
-processCards.forEach((card) => {
-  const selectPillar = () => {
-    const idx = Number(card.dataset.pillar);
-    processCards.forEach((c) => {
-      const isSelected = c === card;
-      c.classList.toggle("is-selected", isSelected);
-      c.setAttribute("aria-pressed", String(isSelected));
-    });
-    if (processDetailBar) {
-      processDetailBar.textContent = APPROACH_NOTES[idx] || "";
-    }
-  };
-
-  card.addEventListener("click", selectPillar);
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      selectPillar();
-    }
-  });
-});
-
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 const copyStatus = document.getElementById("copyStatus");
 if (copyEmailBtn && copyStatus) {
@@ -349,45 +317,45 @@ if (copyEmailBtn && copyStatus) {
 renderWorkTable();
 
 /* =========================================================
-   SKILLS ACCORDION (DESKTOP HOVER + MOBILE TAP + BLUR)
+   HOVER + TAP BLUR-REVEAL CONTROLLER (SKILLS & WORKFLOW)
    ========================================================= */
-const skillsAccordion = document.getElementById("skillsAccordion");
+function initBlurRevealGroup(container, itemSelector, triggerSelector) {
+  if (!container) return;
 
-if (skillsAccordion) {
-  const skillRows = Array.from(skillsAccordion.querySelectorAll(".skill-row"));
-  let hoveredSkillIdx = null;
-  let pinnedSkillIdx = null;
+  const items = Array.from(container.querySelectorAll(itemSelector));
+  let hoveredIdx = null;
+  let pinnedIdx = null;
   let lastPointerType = "";
 
-  function syncSkillsAccordion() {
-    const activeIdx = hoveredSkillIdx !== null ? hoveredSkillIdx : pinnedSkillIdx;
-    skillsAccordion.classList.toggle("has-active", activeIdx !== null);
+  function syncState() {
+    const activeIdx = hoveredIdx !== null ? hoveredIdx : pinnedIdx;
+    container.classList.toggle("has-active", activeIdx !== null);
 
-    skillRows.forEach((row, idx) => {
+    items.forEach((item, idx) => {
       const isActive = idx === activeIdx;
-      row.classList.toggle("is-active", isActive);
-      const trigger = row.querySelector(".skill-trigger");
+      item.classList.toggle("is-active", isActive);
+      const trigger = item.querySelector(triggerSelector);
       if (trigger) {
         trigger.setAttribute("aria-expanded", String(isActive));
       }
     });
   }
 
-  skillRows.forEach((row, idx) => {
-    const trigger = row.querySelector(".skill-trigger");
+  items.forEach((item, idx) => {
+    const trigger = item.querySelector(triggerSelector);
     if (!trigger) return;
 
-    row.addEventListener("pointerenter", (e) => {
+    item.addEventListener("pointerenter", (e) => {
       if (e.pointerType !== "mouse") return;
-      hoveredSkillIdx = idx;
-      syncSkillsAccordion();
+      hoveredIdx = idx;
+      syncState();
     });
 
-    row.addEventListener("pointerleave", (e) => {
+    item.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "mouse") return;
-      if (hoveredSkillIdx === idx) {
-        hoveredSkillIdx = null;
-        syncSkillsAccordion();
+      if (hoveredIdx === idx) {
+        hoveredIdx = null;
+        syncState();
       }
     });
 
@@ -397,46 +365,49 @@ if (skillsAccordion) {
 
     trigger.addEventListener("click", () => {
       if (lastPointerType === "mouse") {
-        if (pinnedSkillIdx === idx) {
-          pinnedSkillIdx = null;
-          hoveredSkillIdx = null;
+        if (pinnedIdx === idx) {
+          pinnedIdx = null;
+          hoveredIdx = null;
         } else {
-          pinnedSkillIdx = idx;
+          pinnedIdx = idx;
         }
       } else {
-        pinnedSkillIdx = pinnedSkillIdx === idx ? null : idx;
-        hoveredSkillIdx = null;
+        pinnedIdx = pinnedIdx === idx ? null : idx;
+        hoveredIdx = null;
       }
 
       lastPointerType = "";
-      syncSkillsAccordion();
+      syncState();
     });
   });
 
-  skillsAccordion.addEventListener("pointerleave", (e) => {
+  container.addEventListener("pointerleave", (e) => {
     if (e.pointerType !== "mouse") return;
-    if (hoveredSkillIdx !== null) {
-      hoveredSkillIdx = null;
-      syncSkillsAccordion();
+    if (hoveredIdx !== null) {
+      hoveredIdx = null;
+      syncState();
     }
   });
 
   document.addEventListener("click", (e) => {
-    if (pinnedSkillIdx !== null && !skillsAccordion.contains(e.target)) {
-      pinnedSkillIdx = null;
-      hoveredSkillIdx = null;
-      syncSkillsAccordion();
+    if (pinnedIdx !== null && !container.contains(e.target)) {
+      pinnedIdx = null;
+      hoveredIdx = null;
+      syncState();
     }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && (pinnedSkillIdx !== null || hoveredSkillIdx !== null)) {
-      pinnedSkillIdx = null;
-      hoveredSkillIdx = null;
-      syncSkillsAccordion();
+    if (e.key === "Escape" && (pinnedIdx !== null || hoveredIdx !== null)) {
+      pinnedIdx = null;
+      hoveredIdx = null;
+      syncState();
     }
   });
 }
+
+initBlurRevealGroup(document.getElementById("skillsAccordion"), ".skill-row", ".skill-trigger");
+initBlurRevealGroup(document.getElementById("workflowTrack"), ".workflow-step", ".workflow-trigger");
 
 /* =========================================================
    HEADER SCROLL STATE & MOBILE MENU DRAWER
