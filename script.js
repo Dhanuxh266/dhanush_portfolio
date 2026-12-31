@@ -463,9 +463,9 @@ function scheduleScrollDownVanish(delayMs = 1000) {
   }, delayMs);
 }
 
-function isBeforeAboutEnd() {
+function isBeforeAboutStart() {
   if (!aboutEl) return false;
-  return aboutEl.getBoundingClientRect().bottom > 96;
+  return aboutEl.getBoundingClientRect().top > 120;
 }
 
 function isFooterReached() {
@@ -542,10 +542,10 @@ function updateSiteHeader() {
     return;
   }
 
-  if (isBeforeAboutEnd()) {
+  if (isBeforeAboutStart()) {
     clearHeaderTimers();
     const wasHidden = siteHeader.classList.contains("is-hidden") || siteHeader.classList.contains("is-island");
-    headerDirection = "about";
+    headerDirection = "hero";
     siteHeader.classList.remove("is-island", "is-hidden");
     siteHeader.classList.add("is-compact");
     if (wasHidden) {
@@ -555,13 +555,14 @@ function updateSiteHeader() {
     return;
   }
 
-  if (delta > 4) {
+  if (delta > 4 || (delta >= 0 && headerDirection === "hero")) {
+    const enteringAboutFromHero = headerDirection === "hero" || headerDirection === "top";
     lastScrollY = currentY;
     if (headerDirection !== "down") {
       headerDirection = "down";
       siteHeader.classList.remove("is-island", "is-hidden");
       siteHeader.classList.add("is-compact");
-      scheduleScrollDownVanish(1000);
+      scheduleScrollDownVanish(enteringAboutFromHero ? 180 : 1000);
     }
   } else if (delta < -4) {
     lastScrollY = currentY;
@@ -575,7 +576,7 @@ function updateSiteHeader() {
         triggerPillDropAnimation();
       }
     }
-  } else if (headerDirection === "top" || headerDirection === "about" || headerDirection === "footer" || headerDirection === "menu") {
+  } else if (headerDirection === "top" || headerDirection === "hero" || headerDirection === "footer" || headerDirection === "menu") {
     lastScrollY = currentY;
   }
 }
@@ -602,7 +603,7 @@ function setMobileMenuState(open) {
       if (
         !mobileMenu.classList.contains("open") &&
         window.scrollY > 36 &&
-        !isBeforeAboutEnd() &&
+        !isBeforeAboutStart() &&
         !isFooterReached() &&
         headerDirection !== "up"
       ) {
