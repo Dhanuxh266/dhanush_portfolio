@@ -146,6 +146,8 @@ const PROJECTS = [
 let activeProjectId = 0;
 let activeFilter = "ALL";
 let inspectorRevealTimer = null;
+let inspectorScrollTimer = null;
+let programmaticScrollUntil = 0;
 
 const workCountEl = document.getElementById("workCount");
 const workInspector = document.getElementById("workInspector");
@@ -320,14 +322,39 @@ function renderWorkTable(animateInspector = false) {
 
     const selectRow = () => {
       activeProjectId = project.id;
-      renderWorkTable(true);
-      if (workInspector && window.innerWidth <= 1024) {
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        workInspector.scrollIntoView({
-          behavior: reduceMotion ? "auto" : "smooth",
-          block: "start"
-        });
+      workIndexList.querySelectorAll(".work-row").forEach((row) => {
+        row.classList.toggle("active", Number(row.dataset.id) === activeProjectId);
+      });
+
+      const isStackedMobile = workInspector && window.innerWidth <= 1024;
+      if (isStackedMobile) {
+        const rect = workInspector.getBoundingClientRect();
+        const needsScroll = rect.top < 72 || rect.top > window.innerHeight * 0.45;
+        if (needsScroll) {
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const targetTop = Math.max(0, window.scrollY + rect.top - 84);
+          programmaticScrollUntil = Date.now() + 520;
+          lastScrollY = window.scrollY;
+          window.scrollTo({
+            top: targetTop,
+            behavior: reduceMotion ? "auto" : "smooth"
+          });
+          renderInspector(project, false);
+          if (inspectorScrollTimer !== null) {
+            clearTimeout(inspectorScrollTimer);
+          }
+          inspectorScrollTimer = setTimeout(
+            () => {
+              triggerInspectorReveal();
+              inspectorScrollTimer = null;
+            },
+            reduceMotion ? 0 : 180
+          );
+          return;
+        }
       }
+
+      renderInspector(project, true);
     };
 
     li.addEventListener("click", selectRow);
@@ -591,6 +618,11 @@ function updateSiteHeader() {
   const currentY = window.scrollY;
   const delta = currentY - lastScrollY;
   const menuIsOpen = mobileMenu && mobileMenu.classList.contains("open");
+
+  if (Date.now() < programmaticScrollUntil) {
+    lastScrollY = currentY;
+    return;
+  }
 
   if (menuIsOpen) {
     clearHeaderTimers();
