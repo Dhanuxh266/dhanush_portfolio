@@ -145,12 +145,13 @@ const PROJECTS = [
 
 let activeProjectId = 0;
 let activeFilter = "ALL";
-let inspectorRevealTimer = null;
 let inspectorScrollTimer = null;
+let inspectorFrameId = null;
 let programmaticScrollUntil = 0;
 
 const workCountEl = document.getElementById("workCount");
 const workInspector = document.getElementById("workInspector");
+const inspectorInner = document.getElementById("inspectorInner");
 const workIndexList = document.getElementById("workIndexList");
 const inspectorIndex = document.getElementById("inspectorIndex");
 const inspectorStatus = document.getElementById("inspectorStatus");
@@ -190,21 +191,20 @@ function formatProjectIndex(project) {
 }
 
 function triggerInspectorReveal() {
-  if (!workInspector) return;
+  if (!inspectorInner) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) return;
 
-  workInspector.classList.remove("is-revealing");
-  void workInspector.offsetWidth;
-  workInspector.classList.add("is-revealing");
-
-  if (inspectorRevealTimer !== null) {
-    clearTimeout(inspectorRevealTimer);
+  if (inspectorFrameId !== null) {
+    cancelAnimationFrame(inspectorFrameId);
+    inspectorFrameId = null;
   }
-  inspectorRevealTimer = setTimeout(() => {
-    workInspector.classList.remove("is-revealing");
-    inspectorRevealTimer = null;
-  }, 560);
+  inspectorInner.classList.add("is-entering");
+  void inspectorInner.offsetWidth;
+  inspectorFrameId = requestAnimationFrame(() => {
+    inspectorInner.classList.remove("is-entering");
+    inspectorFrameId = null;
+  });
 }
 
 function renderInspector(project, animate = false) {
@@ -329,26 +329,31 @@ function renderWorkTable(animateInspector = false) {
       const isStackedMobile = workInspector && window.innerWidth <= 1024;
       if (isStackedMobile) {
         const rect = workInspector.getBoundingClientRect();
-        const needsScroll = rect.top < 72 || rect.top > window.innerHeight * 0.45;
+        const needsScroll = rect.top < 56 || rect.top > window.innerHeight * 0.48;
         if (needsScroll) {
           const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          const targetTop = Math.max(0, window.scrollY + rect.top - 84);
-          programmaticScrollUntil = Date.now() + 520;
-          lastScrollY = window.scrollY;
+          const targetTop = Math.max(0, window.scrollY + rect.top - 72);
+          programmaticScrollUntil = Date.now() + 700;
+          lastScrollY = targetTop;
+          if (inspectorScrollTimer !== null) {
+            clearTimeout(inspectorScrollTimer);
+          }
+          renderInspector(project, false);
+          if (inspectorInner && !reduceMotion) {
+            inspectorInner.classList.add("is-entering");
+          }
           window.scrollTo({
             top: targetTop,
             behavior: reduceMotion ? "auto" : "smooth"
           });
-          renderInspector(project, false);
-          if (inspectorScrollTimer !== null) {
-            clearTimeout(inspectorScrollTimer);
-          }
           inspectorScrollTimer = setTimeout(
             () => {
-              triggerInspectorReveal();
+              if (inspectorInner) {
+                inspectorInner.classList.remove("is-entering");
+              }
               inspectorScrollTimer = null;
             },
-            reduceMotion ? 0 : 180
+            reduceMotion ? 0 : 280
           );
           return;
         }
