@@ -27,7 +27,7 @@ const PROJECTS = [
   },
   {
     id: 1,
-    name: "AUTOMATED GYM MANAGEMENT & ATTENDANCE SYSTEM",
+    name: "GYM AUTOMATION",
     category: "WEB",
     domainLabel: "FULL-STACK • AUTOMATION • RBAC",
     subtitle: "IronPulse — QR Attendance & Membership Lifecycle Platform",
