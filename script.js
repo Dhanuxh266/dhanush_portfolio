@@ -575,12 +575,14 @@ if (footerNavDock && footerSectionEl) {
     }
   }
 
+  const footerThanksEl = footerSectionEl.querySelector(".footer-thanks");
+
   function checkPageEnd() {
-    const doc = document.documentElement;
-    const nearBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 140;
+    const target = footerThanksEl || footerSectionEl;
+    const rect = target.getBoundingClientRect();
     const footerRect = footerSectionEl.getBoundingClientRect();
-    const footerVisible = footerRect.top < window.innerHeight * 0.78;
-    setDockState(nearBottom || footerVisible);
+    const thankYouVisible = rect.top <= window.innerHeight * 0.92 && footerRect.bottom > 0;
+    setDockState(thankYouVisible);
   }
 
   window.addEventListener("scroll", checkPageEnd, { passive: true });
