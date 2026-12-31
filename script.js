@@ -394,6 +394,7 @@ const menuToggle = document.getElementById("menuToggle");
 const mobileMenu = document.getElementById("mobileMenu");
 const navLinks = document.querySelectorAll(".desktop-nav .nav-link[data-section]");
 const mobileNavLinks = document.querySelectorAll(".mobile-menu .mobile-nav-link[data-section]");
+const aboutEl = document.getElementById("about");
 const footerEl = document.getElementById("contact");
 const footerThanksEl = footerEl ? footerEl.querySelector(".footer-thanks") : null;
 const trackedSections = Array.from(navLinks)
@@ -402,7 +403,10 @@ const trackedSections = Array.from(navLinks)
 
 let lastScrollY = window.scrollY;
 let headerHideTimer = null;
-let headerRevealTimer = null;
+let headerIslandTimer = null;
+let headerDropTimer = null;
+let mobileHoldTimer = null;
+let mobileHoldUntil = 0;
 let headerDirection = "top";
 
 function clearHeaderTimers() {
@@ -410,10 +414,58 @@ function clearHeaderTimers() {
     clearTimeout(headerHideTimer);
     headerHideTimer = null;
   }
-  if (headerRevealTimer !== null) {
-    clearTimeout(headerRevealTimer);
-    headerRevealTimer = null;
+  if (headerIslandTimer !== null) {
+    clearTimeout(headerIslandTimer);
+    headerIslandTimer = null;
   }
+  if (mobileHoldTimer !== null) {
+    clearTimeout(mobileHoldTimer);
+    mobileHoldTimer = null;
+  }
+}
+
+function triggerPillDropAnimation() {
+  if (!siteHeader) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+  siteHeader.classList.remove("is-dropping");
+  void siteHeader.offsetWidth;
+  siteHeader.classList.add("is-dropping");
+  if (headerDropTimer !== null) {
+    clearTimeout(headerDropTimer);
+  }
+  headerDropTimer = setTimeout(() => {
+    siteHeader.classList.remove("is-dropping");
+    headerDropTimer = null;
+  }, 580);
+}
+
+function scheduleScrollDownVanish(delayMs = 1000) {
+  if (!siteHeader) return;
+  clearHeaderTimers();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    siteHeader.classList.remove("is-compact", "is-dropping");
+    siteHeader.classList.add("is-island", "is-hidden");
+    return;
+  }
+
+  const islandLead = Math.max(0, delayMs - 180);
+  headerIslandTimer = setTimeout(() => {
+    siteHeader.classList.remove("is-compact", "is-dropping");
+    siteHeader.classList.add("is-island");
+    headerIslandTimer = null;
+  }, islandLead);
+
+  headerHideTimer = setTimeout(() => {
+    siteHeader.classList.add("is-hidden");
+    headerHideTimer = null;
+  }, delayMs);
+}
+
+function isBeforeAboutEnd() {
+  if (!aboutEl) return false;
+  return aboutEl.getBoundingClientRect().bottom > 96;
 }
 
 function isFooterReached() {
@@ -451,21 +503,30 @@ function updateSiteHeader() {
   const delta = currentY - lastScrollY;
   const menuIsOpen = mobileMenu && mobileMenu.classList.contains("open");
 
-  if (menuIsOpen || currentY <= 36) {
+  if (menuIsOpen) {
     clearHeaderTimers();
+    mobileHoldUntil = 0;
+    headerDirection = "menu";
+    siteHeader.classList.remove("is-compact", "is-island", "is-hidden", "is-bottom-dock", "is-dropping");
+    siteHeader.classList.toggle("scrolled", currentY > 36);
+    lastScrollY = currentY;
+    return;
+  }
+
+  if (currentY <= 36) {
+    clearHeaderTimers();
+    mobileHoldUntil = 0;
     headerDirection = "top";
-    siteHeader.classList.remove("scrolled", "is-compact", "is-island", "is-hidden", "is-bottom-dock");
-    if (menuIsOpen && currentY > 36) {
-      siteHeader.classList.add("scrolled");
-    }
+    siteHeader.classList.remove("scrolled", "is-compact", "is-island", "is-hidden", "is-bottom-dock", "is-dropping");
     lastScrollY = currentY;
     return;
   }
 
   if (isFooterReached()) {
     clearHeaderTimers();
+    mobileHoldUntil = 0;
     headerDirection = "footer";
-    siteHeader.classList.remove("is-island", "is-hidden", "is-compact");
+    siteHeader.classList.remove("is-island", "is-hidden", "is-compact", "is-dropping");
     siteHeader.classList.add("scrolled", "is-bottom-dock");
     lastScrollY = currentY;
     return;
@@ -474,38 +535,47 @@ function updateSiteHeader() {
   siteHeader.classList.remove("is-bottom-dock");
   siteHeader.classList.add("scrolled");
 
-  if (delta > 6 && currentY > 80) {
+  if (Date.now() < mobileHoldUntil) {
+    siteHeader.classList.remove("is-island", "is-hidden");
+    siteHeader.classList.add("is-compact");
+    lastScrollY = currentY;
+    return;
+  }
+
+  if (isBeforeAboutEnd()) {
+    clearHeaderTimers();
+    const wasHidden = siteHeader.classList.contains("is-hidden") || siteHeader.classList.contains("is-island");
+    headerDirection = "about";
+    siteHeader.classList.remove("is-island", "is-hidden");
+    siteHeader.classList.add("is-compact");
+    if (wasHidden) {
+      triggerPillDropAnimation();
+    }
+    lastScrollY = currentY;
+    return;
+  }
+
+  if (delta > 4) {
     lastScrollY = currentY;
     if (headerDirection !== "down") {
       headerDirection = "down";
-      clearHeaderTimers();
-      siteHeader.classList.remove("is-compact", "is-hidden");
-      siteHeader.classList.add("is-island");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      headerHideTimer = setTimeout(
-        () => {
-          siteHeader.classList.add("is-hidden");
-          headerHideTimer = null;
-        },
-        reduceMotion ? 0 : 200
-      );
+      siteHeader.classList.remove("is-island", "is-hidden");
+      siteHeader.classList.add("is-compact");
+      scheduleScrollDownVanish(1000);
     }
-  } else if (delta < -6) {
+  } else if (delta < -4) {
     lastScrollY = currentY;
     if (headerDirection !== "up") {
       headerDirection = "up";
       clearHeaderTimers();
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      headerRevealTimer = setTimeout(
-        () => {
-          siteHeader.classList.remove("is-hidden", "is-island");
-          siteHeader.classList.add("is-compact", "scrolled");
-          headerRevealTimer = null;
-        },
-        reduceMotion ? 0 : 180
-      );
+      const wasHidden = siteHeader.classList.contains("is-hidden") || siteHeader.classList.contains("is-island");
+      siteHeader.classList.remove("is-hidden", "is-island");
+      siteHeader.classList.add("is-compact");
+      if (wasHidden) {
+        triggerPillDropAnimation();
+      }
     }
-  } else if (currentY > 80 && (headerDirection === "top" || headerDirection === "footer")) {
+  } else if (headerDirection === "top" || headerDirection === "about" || headerDirection === "footer" || headerDirection === "menu") {
     lastScrollY = currentY;
   }
 }
@@ -518,6 +588,33 @@ function setMobileMenuState(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   mobileMenu.setAttribute("aria-hidden", String(!open));
+
+  if (!open && window.scrollY > 36 && !isFooterReached()) {
+    clearHeaderTimers();
+    mobileHoldUntil = Date.now() + 1000;
+    headerDirection = "menu-closed";
+    siteHeader.classList.remove("is-island", "is-hidden", "is-bottom-dock");
+    siteHeader.classList.add("scrolled", "is-compact");
+
+    mobileHoldTimer = setTimeout(() => {
+      mobileHoldTimer = null;
+      mobileHoldUntil = 0;
+      if (
+        !mobileMenu.classList.contains("open") &&
+        window.scrollY > 36 &&
+        !isBeforeAboutEnd() &&
+        !isFooterReached() &&
+        headerDirection !== "up"
+      ) {
+        headerDirection = "down";
+        scheduleScrollDownVanish(0);
+      } else {
+        updateSiteHeader();
+      }
+    }, 1000);
+    return;
+  }
+
   updateSiteHeader();
 }
 
