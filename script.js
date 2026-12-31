@@ -1,7 +1,59 @@
 const PROJECTS = [
   {
     id: 0,
-    index: "PROJECT 01 / 03",
+    name: "FRESHMART",
+    category: "WEB",
+    domainLabel: "FULL-STACK • POS • SECURITY",
+    subtitle: "Grocery Storefront & POS System",
+    status: "LIVE",
+    description:
+      "Full-stack e-commerce storefront and point-of-sale (POS) system with real-time inventory tracking across 100+ simulated product SKUs, Razorpay payment integration, parameterized PostgreSQL/Supabase queries, and CSP headers reducing manual stock-reconciliation steps by 40%.",
+    stack: [
+      "Python",
+      "Flask",
+      "JavaScript",
+      "PostgreSQL",
+      "Supabase",
+      "Razorpay",
+      "REST APIs",
+      "Parameterized Queries",
+      "CSP",
+      "XSS/SQLi Hardening",
+      "Vercel"
+    ],
+    liveUrl: "https://retailer-website.vercel.app/",
+    githubUrl: "https://github.com/Dhanuxh266/Retailer_Website",
+    githubLabel: "GITHUB REPOSITORY ↗"
+  },
+  {
+    id: 1,
+    name: "AUTOMATED GYM MANAGEMENT & ATTENDANCE SYSTEM",
+    category: "WEB",
+    domainLabel: "FULL-STACK • AUTOMATION • RBAC",
+    subtitle: "IronPulse — QR Attendance & Membership Lifecycle Platform",
+    status: "LIVE",
+    description:
+      "Full-stack gym management platform featuring automated QR-code attendance check-ins and membership lifecycle tracking for 100+ member records with zero manual logbook errors, secured with password-hashed role-based access control and session validation backed by PostgreSQL/Supabase.",
+    stack: [
+      "Python",
+      "Flask",
+      "PostgreSQL",
+      "Supabase",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "QR Attendance",
+      "RBAC",
+      "Password Hashing",
+      "Session Validation",
+      "Vercel"
+    ],
+    liveUrl: "https://ironpulse-gym-fitness.vercel.app/",
+    githubUrl: "https://github.com/Dhanuxh266/gym_pulse_setup",
+    githubLabel: "GITHUB REPOSITORY ↗"
+  },
+  {
+    id: 2,
     name: "MEGHDRISHTI",
     category: "AI",
     domainLabel: "WEB • AI/ML • FLASK",
@@ -31,8 +83,7 @@ const PROJECTS = [
     githubUrl: "https://github.com/DHANUXH266"
   },
   {
-    id: 1,
-    index: "PROJECT 02 / 03",
+    id: 3,
     name: "BLUSH AND BUFF",
     category: "WEB",
     domainLabel: "FRONTEND • UI/UX • SECURITY",
@@ -57,8 +108,7 @@ const PROJECTS = [
     githubUrl: "https://github.com/DHANUXH266"
   },
   {
-    id: 2,
-    index: "PROJECT 03 / 03",
+    id: 4,
     name: "SMARTPROCTOR",
     category: "AI",
     domainLabel: "COMPUTER VISION • PYTHON",
@@ -78,6 +128,7 @@ const PROJECTS = [
       "Object Detection"
     ],
     liveUrl: "",
+    fallbackBadge: "DESKTOP / LOCAL PYTHON APP",
     githubUrl: "https://github.com/DHANUXH266"
   }
 ];
@@ -121,10 +172,17 @@ function createExternalLink(href, label) {
   return link;
 }
 
+function formatProjectIndex(project) {
+  const position = PROJECTS.findIndex((p) => p.id === project.id) + 1;
+  const current = String(Math.max(position, 1)).padStart(2, "0");
+  const total = String(PROJECTS.length).padStart(2, "0");
+  return `PROJECT ${current} / ${total}`;
+}
+
 function renderInspector(project) {
   if (!project) return;
 
-  inspectorIndex.textContent = project.index;
+  inspectorIndex.textContent = formatProjectIndex(project);
   inspectorDomain.textContent = project.domainLabel;
   inspectorTitle.textContent = project.name;
   inspectorSubtitle.textContent = project.subtitle;
@@ -142,14 +200,16 @@ function renderInspector(project) {
   if (isSafeExternalUrl(project.liveUrl)) {
     inspectorActions.appendChild(createExternalLink(project.liveUrl, "VISIT LIVE DEPLOYMENT ↗"));
   } else {
-    const desktopBadge = document.createElement("span");
-    desktopBadge.className = "stack-chip";
-    desktopBadge.textContent = "DESKTOP / LOCAL PYTHON APP";
-    inspectorActions.appendChild(desktopBadge);
+    const buildBadge = document.createElement("span");
+    buildBadge.className = "stack-chip";
+    buildBadge.textContent = project.fallbackBadge || "LOCAL / IN-PROGRESS BUILD";
+    inspectorActions.appendChild(buildBadge);
   }
 
   if (isSafeExternalUrl(project.githubUrl)) {
-    inspectorActions.appendChild(createExternalLink(project.githubUrl, "GITHUB @DHANUXH266 ↗"));
+    inspectorActions.appendChild(
+      createExternalLink(project.githubUrl, project.githubLabel || "GITHUB @DHANUXH266 ↗")
+    );
   }
 }
 
@@ -170,6 +230,7 @@ function renderWorkTable() {
     li.className = project.id === activeProjectId ? "work-row active" : "work-row";
     li.dataset.id = String(project.id);
     li.tabIndex = 0;
+    li.setAttribute("role", "button");
 
     const nameSpan = document.createElement("span");
     nameSpan.className = "work-row-name";
