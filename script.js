@@ -145,6 +145,7 @@ const PROJECTS = [
 
 let activeProjectId = 0;
 let activeFilter = "ALL";
+let inspectorRevealTimer = null;
 
 const workCountEl = document.getElementById("workCount");
 const workInspector = document.getElementById("workInspector");
@@ -186,15 +187,26 @@ function formatProjectIndex(project) {
   return `PROJECT ${current} / ${total}`;
 }
 
-function renderInspector(project) {
-  if (!project) return;
+function triggerInspectorReveal() {
+  if (!workInspector) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
 
-  if (workInspector) {
-    workInspector.classList.add("is-switching");
-    requestAnimationFrame(() => {
-      workInspector.classList.remove("is-switching");
-    });
+  workInspector.classList.remove("is-revealing");
+  void workInspector.offsetWidth;
+  workInspector.classList.add("is-revealing");
+
+  if (inspectorRevealTimer !== null) {
+    clearTimeout(inspectorRevealTimer);
   }
+  inspectorRevealTimer = setTimeout(() => {
+    workInspector.classList.remove("is-revealing");
+    inspectorRevealTimer = null;
+  }, 560);
+}
+
+function renderInspector(project, animate = false) {
+  if (!project) return;
 
   inspectorIndex.textContent = formatProjectIndex(project);
   if (inspectorStatus) {
@@ -242,9 +254,13 @@ function renderInspector(project) {
       createExternalLink(project.githubUrl, project.githubLabel || "GITHUB @DHANUXH266 ↗")
     );
   }
+
+  if (animate) {
+    triggerInspectorReveal();
+  }
 }
 
-function renderWorkTable() {
+function renderWorkTable(animateInspector = false) {
   const filtered =
     activeFilter === "ALL"
       ? PROJECTS
@@ -304,10 +320,12 @@ function renderWorkTable() {
 
     const selectRow = () => {
       activeProjectId = project.id;
-      const selected = PROJECTS.find((p) => p.id === activeProjectId);
-      if (selected) {
-        renderInspector(selected);
-        renderWorkTable();
+      renderWorkTable(true);
+      if (workInspector && window.innerWidth <= 1024) {
+        const rect = workInspector.getBoundingClientRect();
+        if (rect.top < 76 || rect.top > window.innerHeight * 0.72) {
+          workInspector.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
     };
 
@@ -324,7 +342,7 @@ function renderWorkTable() {
 
   const current = PROJECTS.find((p) => p.id === activeProjectId) || filtered[0];
   if (current) {
-    renderInspector(current);
+    renderInspector(current, animateInspector);
   }
 }
 
@@ -333,7 +351,7 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
     document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeFilter = btn.dataset.filter || "ALL";
-    renderWorkTable();
+    renderWorkTable(true);
   });
 });
 
