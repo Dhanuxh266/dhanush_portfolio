@@ -393,17 +393,30 @@ const siteHeader = document.getElementById("siteHeader");
 const menuToggle = document.getElementById("menuToggle");
 const mobileMenu = document.getElementById("mobileMenu");
 const navLinks = document.querySelectorAll(".desktop-nav .nav-link[data-section]");
+const dockLinks = document.querySelectorAll(".footer-nav-dock .dock-link[data-section]");
 const trackedSections = Array.from(navLinks)
   .map((link) => document.getElementById(link.dataset.section))
   .filter(Boolean);
 
-function updateSiteHeader() {
-  if (siteHeader) {
-    siteHeader.classList.toggle("scrolled", window.scrollY > 36);
-  }
+let lastScrollY = window.scrollY;
+let headerHideTimer = null;
+let headerRevealTimer = null;
+let headerDirection = "top";
 
-  const scrollMarker = window.scrollY + window.innerHeight * 0.32;
-  let currentId = "";
+function clearHeaderTimers() {
+  if (headerHideTimer !== null) {
+    clearTimeout(headerHideTimer);
+    headerHideTimer = null;
+  }
+  if (headerRevealTimer !== null) {
+    clearTimeout(headerRevealTimer);
+    headerRevealTimer = null;
+  }
+}
+
+function updateActiveNavIcons() {
+  const scrollMarker = window.scrollY + window.innerHeight * 0.34;
+  let currentId = trackedSections[0] ? trackedSections[0].id : "top";
 
   trackedSections.forEach((sec) => {
     if (sec.offsetTop <= scrollMarker) {
@@ -414,6 +427,64 @@ function updateSiteHeader() {
   navLinks.forEach((link) => {
     link.classList.toggle("active", link.dataset.section === currentId);
   });
+
+  dockLinks.forEach((link) => {
+    link.classList.toggle("active", link.dataset.section === currentId);
+  });
+}
+
+function updateSiteHeader() {
+  updateActiveNavIcons();
+
+  if (!siteHeader) return;
+  const currentY = window.scrollY;
+  const delta = currentY - lastScrollY;
+  const menuIsOpen = mobileMenu && mobileMenu.classList.contains("open");
+
+  if (menuIsOpen || currentY <= 36) {
+    clearHeaderTimers();
+    headerDirection = "top";
+    siteHeader.classList.remove("scrolled", "is-compact", "is-island", "is-hidden");
+    lastScrollY = currentY;
+    return;
+  }
+
+  siteHeader.classList.add("scrolled");
+
+  if (delta > 6 && currentY > 80) {
+    lastScrollY = currentY;
+    if (headerDirection !== "down") {
+      headerDirection = "down";
+      clearHeaderTimers();
+      siteHeader.classList.remove("is-compact", "is-hidden");
+      siteHeader.classList.add("is-island");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      headerHideTimer = setTimeout(
+        () => {
+          siteHeader.classList.add("is-hidden");
+          headerHideTimer = null;
+        },
+        reduceMotion ? 0 : 240
+      );
+    }
+  } else if (delta < -6) {
+    lastScrollY = currentY;
+    if (headerDirection !== "up") {
+      headerDirection = "up";
+      clearHeaderTimers();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      headerRevealTimer = setTimeout(
+        () => {
+          siteHeader.classList.remove("is-hidden", "is-island");
+          siteHeader.classList.add("is-compact", "scrolled");
+          headerRevealTimer = null;
+        },
+        reduceMotion ? 0 : 250
+      );
+    }
+  } else if (currentY > 80 && headerDirection === "top") {
+    lastScrollY = currentY;
+  }
 }
 
 function setMobileMenuState(open) {
