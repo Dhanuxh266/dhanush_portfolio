@@ -274,29 +274,6 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   });
 });
 
-document.querySelectorAll(".preview-card[data-select-project]").forEach((card) => {
-  const triggerSelect = () => {
-    activeProjectId = Number(card.dataset.selectProject);
-    activeFilter = "ALL";
-    document.querySelectorAll(".filter-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.filter === "ALL");
-    });
-    renderWorkTable();
-    const workEl = document.getElementById("work");
-    if (workEl) {
-      workEl.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  card.addEventListener("click", triggerSelect);
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      triggerSelect();
-    }
-  });
-});
-
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 const copyStatus = document.getElementById("copyStatus");
 if (copyEmailBtn && copyStatus) {
@@ -548,4 +525,65 @@ if (footerGlassStage) {
       triggerSunBurst();
     }
   });
+}
+
+/* =========================================================
+   END-OF-PAGE CIRCLE-TO-PILL NAVIGATION DOCK
+   ========================================================= */
+const footerNavDock = document.getElementById("footerNavDock");
+const footerSectionEl = document.getElementById("contact");
+
+if (footerNavDock && footerSectionEl) {
+  let dockExpandTimer = null;
+  let dockHideTimer = null;
+  let dockShown = false;
+
+  function clearDockTimers() {
+    if (dockExpandTimer !== null) {
+      clearTimeout(dockExpandTimer);
+      dockExpandTimer = null;
+    }
+    if (dockHideTimer !== null) {
+      clearTimeout(dockHideTimer);
+      dockHideTimer = null;
+    }
+  }
+
+  function setDockState(atEnd) {
+    if (atEnd === dockShown) return;
+    dockShown = atEnd;
+    clearDockTimers();
+
+    if (atEnd) {
+      footerNavDock.setAttribute("aria-hidden", "false");
+      footerNavDock.classList.add("is-visible");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      dockExpandTimer = setTimeout(
+        () => {
+          footerNavDock.classList.add("is-expanded");
+          dockExpandTimer = null;
+        },
+        reduceMotion ? 0 : 380
+      );
+    } else {
+      footerNavDock.classList.remove("is-expanded");
+      footerNavDock.setAttribute("aria-hidden", "true");
+      dockHideTimer = setTimeout(() => {
+        footerNavDock.classList.remove("is-visible");
+        dockHideTimer = null;
+      }, 280);
+    }
+  }
+
+  function checkPageEnd() {
+    const doc = document.documentElement;
+    const nearBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 140;
+    const footerRect = footerSectionEl.getBoundingClientRect();
+    const footerVisible = footerRect.top < window.innerHeight * 0.78;
+    setDockState(nearBottom || footerVisible);
+  }
+
+  window.addEventListener("scroll", checkPageEnd, { passive: true });
+  window.addEventListener("resize", checkPageEnd, { passive: true });
+  checkPageEnd();
 }
