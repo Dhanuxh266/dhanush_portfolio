@@ -322,10 +322,11 @@ function renderWorkTable(animateInspector = false) {
       activeProjectId = project.id;
       renderWorkTable(true);
       if (workInspector && window.innerWidth <= 1024) {
-        const rect = workInspector.getBoundingClientRect();
-        if (rect.top < 76 || rect.top > window.innerHeight * 0.72) {
-          workInspector.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        workInspector.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start"
+        });
       }
     };
 
