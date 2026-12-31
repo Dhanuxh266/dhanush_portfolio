@@ -250,38 +250,52 @@
       </div>
     </section>
 
-    <!-- Selected Work Interactive Table -->
+    <!-- Selected Work Interactive Showcase -->
     <section id="work" class="work-section">
       <div class="work-header">
-        <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
-        <h2 class="display-md">SELECTED WORK</h2>
+        <div>
+          <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+          <div class="work-title-row">
+            <h2 class="display-md">SELECTED WORK</h2>
+            <span class="mono-label work-count" id="workCount">05 PROJECTS</span>
+          </div>
+        </div>
         <div class="filter-group" role="group" aria-label="Filter projects by domain">
           <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
-          <button type="button" class="filter-btn" data-filter="WEB">WEB & SECURITY</button>
-          <button type="button" class="filter-btn" data-filter="AI">AI / ML & VISION</button>
+          <button type="button" class="filter-btn" data-filter="WEB">WEB &amp; SECURITY</button>
+          <button type="button" class="filter-btn" data-filter="AI">AI / ML &amp; VISION</button>
         </div>
       </div>
 
       <div class="work-layout">
-        <div class="work-inspector" id="workInspector">
+        <article class="work-inspector" id="workInspector" aria-live="polite">
           <div class="inspector-top">
-            <span class="mono-label" id="inspectorIndex">PROJECT 01 / 05</span>
+            <div class="inspector-badges">
+              <span class="inspector-index-pill" id="inspectorIndex">PROJECT 01 / 05</span>
+              <span class="inspector-status-pill" id="inspectorStatus">● LIVE</span>
+            </div>
             <span class="mono-label" id="inspectorDomain">FULL-STACK • POS • SECURITY</span>
           </div>
+
           <h3 class="inspector-title" id="inspectorTitle">FRESHMART</h3>
           <p class="inspector-subtitle" id="inspectorSubtitle">
-            Grocery Storefront & POS System
+            Grocery Storefront &amp; POS System
           </p>
+
+          <div class="inspector-highlight" id="inspectorHighlight">
+            <span class="highlight-value">100+ SKUS</span>
+            <span class="highlight-note">40% FEWER RECONCILIATION STEPS</span>
+          </div>
+
           <p class="inspector-desc" id="inspectorDesc"></p>
           <div class="inspector-stack" id="inspectorStack"></div>
           <div class="inspector-actions" id="inspectorActions"></div>
-        </div>
+        </article>
 
-        <div class="work-table-wrap">
-          <div class="work-table-head">
-            <span>PROJECT</span>
-            <span>DISCIPLINE</span>
-            <span>STATUS</span>
+        <div class="work-tiles-wrap">
+          <div class="work-tiles-head">
+            <span class="mono-label">PROJECT INDEX</span>
+            <span class="mono-label">SELECT TILE TO INSPECT</span>
           </div>
           <ul class="work-index-list" id="workIndexList"></ul>
         </div>

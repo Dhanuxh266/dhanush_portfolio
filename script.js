@@ -6,6 +6,8 @@ const PROJECTS = [
     domainLabel: "FULL-STACK • POS • SECURITY",
     subtitle: "Grocery Storefront & POS System",
     status: "LIVE",
+    metricValue: "100+ SKUS",
+    metricNote: "40% FEWER RECONCILIATION STEPS",
     description:
       "Full-stack e-commerce storefront and point-of-sale (POS) system with real-time inventory tracking across 100+ simulated product SKUs, Razorpay payment integration, parameterized PostgreSQL/Supabase queries, and CSP headers reducing manual stock-reconciliation steps by 40%.",
     stack: [
@@ -32,6 +34,8 @@ const PROJECTS = [
     domainLabel: "FULL-STACK • AUTOMATION • RBAC",
     subtitle: "IronPulse — QR Attendance & Membership Lifecycle Platform",
     status: "LIVE",
+    metricValue: "50% FASTER",
+    metricNote: "ZERO LOGBOOK ERRORS • 100+ MEMBERS",
     description:
       "Full-stack gym management platform featuring automated QR-code attendance check-ins and membership lifecycle tracking for 100+ member records with zero manual logbook errors, secured with password-hashed role-based access control and session validation backed by PostgreSQL/Supabase.",
     stack: [
@@ -59,6 +63,8 @@ const PROJECTS = [
     domainLabel: "WEB • AI/ML • FLASK",
     subtitle: "AI-Powered Panchayat-Level Weather Intelligence & Early Warning System",
     status: "LIVE",
+    metricValue: "1,000+ RECORDS",
+    metricNote: "SUB-SECOND RISK FORECASTING",
     description:
       "Delivers localized weather intelligence and early warning insights at the panchayat level by combining Flask backend services, interactive Leaflet/OpenStreetMap visualizations, and machine learning risk analytics.",
     stack: [
@@ -89,6 +95,8 @@ const PROJECTS = [
     domainLabel: "FRONTEND • UI/UX • SECURITY",
     subtitle: "Responsive Beauty Service Web Platform",
     status: "LIVE",
+    metricValue: "CSP HARDENED",
+    metricNote: "DIRECT WHATSAPP BOOKING FLOW",
     description:
       "Responsive web platform crafted with clean UI/UX, client-side validation, Content Security Policy (CSP) and web security practices, and direct WhatsApp integration.",
     stack: [
@@ -114,6 +122,8 @@ const PROJECTS = [
     domainLabel: "COMPUTER VISION • PYTHON",
     subtitle: "AI-Based Exam Monitoring System",
     status: "BUILD",
+    metricValue: "REAL-TIME CV",
+    metricNote: "YOLOV8 + MEDIAPIPE PROCTORING",
     description:
       "Real-time exam monitoring system using computer vision and object detection pipelines to assist with proctoring workflows through a desktop PyQt6 interface.",
     stack: [
@@ -136,11 +146,15 @@ const PROJECTS = [
 let activeProjectId = 0;
 let activeFilter = "ALL";
 
+const workCountEl = document.getElementById("workCount");
+const workInspector = document.getElementById("workInspector");
 const workIndexList = document.getElementById("workIndexList");
 const inspectorIndex = document.getElementById("inspectorIndex");
+const inspectorStatus = document.getElementById("inspectorStatus");
 const inspectorDomain = document.getElementById("inspectorDomain");
 const inspectorTitle = document.getElementById("inspectorTitle");
 const inspectorSubtitle = document.getElementById("inspectorSubtitle");
+const inspectorHighlight = document.getElementById("inspectorHighlight");
 const inspectorDesc = document.getElementById("inspectorDesc");
 const inspectorStack = document.getElementById("inspectorStack");
 const inspectorActions = document.getElementById("inspectorActions");
@@ -155,12 +169,12 @@ function isSafeExternalUrl(rawUrl) {
   }
 }
 
-function createExternalLink(href, label) {
+function createExternalLink(href, label, isPrimary = false) {
   const link = document.createElement("a");
   link.href = href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.className = "action-link";
+  link.className = isPrimary ? "action-link action-primary" : "action-link";
   link.textContent = label;
   return link;
 }
@@ -175,10 +189,34 @@ function formatProjectIndex(project) {
 function renderInspector(project) {
   if (!project) return;
 
+  if (workInspector) {
+    workInspector.classList.add("is-switching");
+    requestAnimationFrame(() => {
+      workInspector.classList.remove("is-switching");
+    });
+  }
+
   inspectorIndex.textContent = formatProjectIndex(project);
+  if (inspectorStatus) {
+    const isLive = project.status === "LIVE";
+    inspectorStatus.textContent = isLive ? "● LIVE" : "○ BUILD";
+    inspectorStatus.classList.toggle("is-live", isLive);
+  }
   inspectorDomain.textContent = project.domainLabel;
   inspectorTitle.textContent = project.name;
   inspectorSubtitle.textContent = project.subtitle;
+
+  if (inspectorHighlight) {
+    inspectorHighlight.replaceChildren();
+    const valSpan = document.createElement("span");
+    valSpan.className = "highlight-value";
+    valSpan.textContent = project.metricValue || project.status;
+    const noteSpan = document.createElement("span");
+    noteSpan.className = "highlight-note";
+    noteSpan.textContent = project.metricNote || project.domainLabel;
+    inspectorHighlight.append(valSpan, noteSpan);
+  }
+
   inspectorDesc.textContent = project.description;
 
   inspectorStack.replaceChildren();
@@ -191,7 +229,7 @@ function renderInspector(project) {
 
   inspectorActions.replaceChildren();
   if (isSafeExternalUrl(project.liveUrl)) {
-    inspectorActions.appendChild(createExternalLink(project.liveUrl, "VISIT LIVE DEPLOYMENT ↗"));
+    inspectorActions.appendChild(createExternalLink(project.liveUrl, "VISIT LIVE DEPLOYMENT ↗", true));
   } else {
     const buildBadge = document.createElement("span");
     buildBadge.className = "stack-chip";
@@ -212,6 +250,11 @@ function renderWorkTable() {
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeFilter);
 
+  if (workCountEl) {
+    const padded = String(filtered.length).padStart(2, "0");
+    workCountEl.textContent = `${padded} PROJECT${filtered.length === 1 ? "" : "S"}`;
+  }
+
   if (!filtered.some((p) => p.id === activeProjectId) && filtered.length > 0) {
     activeProjectId = filtered[0].id;
   }
@@ -225,19 +268,39 @@ function renderWorkTable() {
     li.tabIndex = 0;
     li.setAttribute("role", "button");
 
+    const numSpan = document.createElement("span");
+    numSpan.className = "work-row-num";
+    const numPos = PROJECTS.findIndex((p) => p.id === project.id) + 1;
+    numSpan.textContent = String(Math.max(numPos, 1)).padStart(2, "0");
+
+    const bodyDiv = document.createElement("div");
+    bodyDiv.className = "work-row-body";
+
     const nameSpan = document.createElement("span");
     nameSpan.className = "work-row-name";
     nameSpan.textContent = project.name;
 
     const metaSpan = document.createElement("span");
     metaSpan.className = "work-row-meta";
-    metaSpan.textContent = project.domainLabel;
+    metaSpan.textContent = `${project.subtitle} • ${project.domainLabel}`;
+
+    bodyDiv.append(nameSpan, metaSpan);
+
+    const endDiv = document.createElement("div");
+    endDiv.className = "work-row-end";
 
     const statusSpan = document.createElement("span");
-    statusSpan.className = "work-row-status";
-    statusSpan.textContent = project.status;
+    const isLive = project.status === "LIVE";
+    statusSpan.className = isLive ? "work-row-status is-live" : "work-row-status";
+    statusSpan.textContent = isLive ? "● LIVE" : "○ BUILD";
 
-    li.append(nameSpan, metaSpan, statusSpan);
+    const arrowSpan = document.createElement("span");
+    arrowSpan.className = "work-row-arrow";
+    arrowSpan.setAttribute("aria-hidden", "true");
+    arrowSpan.textContent = "↗";
+
+    endDiv.append(statusSpan, arrowSpan);
+    li.append(numSpan, bodyDiv, endDiv);
 
     const selectRow = () => {
       activeProjectId = project.id;
@@ -440,7 +503,7 @@ function triggerPillDropAnimation() {
   }, 580);
 }
 
-function scheduleScrollDownVanish(delayMs = 1000) {
+function scheduleScrollDownVanish(immediateCircle = false) {
   if (!siteHeader) return;
   clearHeaderTimers();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -450,17 +513,24 @@ function scheduleScrollDownVanish(delayMs = 1000) {
     return;
   }
 
-  const islandLead = Math.max(0, delayMs - 180);
-  headerIslandTimer = setTimeout(() => {
+  const circleDelay = immediateCircle ? 0 : 620;
+  const vanishDelay = circleDelay + 380;
+
+  if (immediateCircle) {
     siteHeader.classList.remove("is-compact", "is-dropping");
     siteHeader.classList.add("is-island");
-    headerIslandTimer = null;
-  }, islandLead);
+  } else {
+    headerIslandTimer = setTimeout(() => {
+      siteHeader.classList.remove("is-compact", "is-dropping");
+      siteHeader.classList.add("is-island");
+      headerIslandTimer = null;
+    }, circleDelay);
+  }
 
   headerHideTimer = setTimeout(() => {
     siteHeader.classList.add("is-hidden");
     headerHideTimer = null;
-  }, delayMs);
+  }, vanishDelay);
 }
 
 function isBeforeAboutStart() {
@@ -562,7 +632,7 @@ function updateSiteHeader() {
       headerDirection = "down";
       siteHeader.classList.remove("is-island", "is-hidden");
       siteHeader.classList.add("is-compact");
-      scheduleScrollDownVanish(enteringAboutFromHero ? 180 : 1000);
+      scheduleScrollDownVanish(enteringAboutFromHero);
     }
   } else if (delta < -4) {
     lastScrollY = currentY;
@@ -608,7 +678,7 @@ function setMobileMenuState(open) {
         headerDirection !== "up"
       ) {
         headerDirection = "down";
-        scheduleScrollDownVanish(0);
+        scheduleScrollDownVanish(true);
       } else {
         updateSiteHeader();
       }
