@@ -468,3 +468,84 @@ if (menuToggle && mobileMenu) {
 
 window.addEventListener("scroll", updateSiteHeader, { passive: true });
 updateSiteHeader();
+
+/* =========================================================
+   GLASSMORPHIC FOOTER REVEAL & SUNLIGHT GLARE
+   ========================================================= */
+const footerGlassStage = document.getElementById("footerGlassStage");
+
+if (footerGlassStage) {
+  let burstTimer = null;
+
+  function triggerSunBurst() {
+    footerGlassStage.classList.remove("is-glare-burst");
+    void footerGlassStage.offsetWidth;
+    footerGlassStage.classList.add("is-glare-burst");
+    if (burstTimer !== null) {
+      clearTimeout(burstTimer);
+    }
+    burstTimer = setTimeout(() => {
+      footerGlassStage.classList.remove("is-glare-burst");
+      burstTimer = null;
+    }, 1400);
+  }
+
+  function setGlareCoords(nx, ny) {
+    const xPct = (Math.max(0, Math.min(1, nx)) * 100).toFixed(1) + "%";
+    const yPct = (Math.max(0, Math.min(1, ny)) * 100).toFixed(1) + "%";
+    const angle = (104 + (nx - 0.5) * 34).toFixed(1) + "deg";
+    const tilt = ((nx - 0.5) * 16 - 8).toFixed(1) + "deg";
+
+    footerGlassStage.style.setProperty("--glare-x", xPct);
+    footerGlassStage.style.setProperty("--glare-y", yPct);
+    footerGlassStage.style.setProperty("--glare-angle", angle);
+    footerGlassStage.style.setProperty("--glare-tilt", tilt);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const footerObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            footerGlassStage.classList.add("is-revealed");
+            triggerSunBurst();
+            observer.unobserve(footerGlassStage);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    footerObserver.observe(footerGlassStage);
+  } else {
+    footerGlassStage.classList.add("is-revealed");
+  }
+
+  footerGlassStage.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = footerGlassStage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    footerGlassStage.classList.add("is-glaring");
+    setGlareCoords(nx, ny);
+  });
+
+  footerGlassStage.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    footerGlassStage.classList.remove("is-glaring");
+    setGlareCoords(0.32, 0.44);
+  });
+
+  footerGlassStage.addEventListener("click", () => {
+    footerGlassStage.classList.add("is-revealed");
+    triggerSunBurst();
+  });
+
+  footerGlassStage.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      footerGlassStage.classList.add("is-revealed");
+      triggerSunBurst();
+    }
+  });
+}
