@@ -1776,30 +1776,6 @@ footer[id] {
   gap: 0.6rem;
 }
 
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border-radius: 999px;
-  font-family: "Inter", sans-serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  padding: 0.65rem 1.35rem;
-  border: 1px solid var(--white);
-  background: var(--white);
-  color: var(--black);
-  transition: transform 0.25s ease, opacity 0.2s ease, box-shadow 0.25s ease;
-}
-
-.pill-btn:hover,
-.pill-btn:active {
-  opacity: 0.92;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.16);
-}
-
 .glass-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -1816,10 +1792,16 @@ footer[id] {
   background: rgba(20, 20, 20, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   color: var(--white);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease, color 0.24s ease;
+  transition:
+    background 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 .glass-pill-btn:hover,
@@ -1828,31 +1810,14 @@ footer[id] {
   color: var(--black);
   border-color: var(--white);
   transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.16);
 }
 
 .footer-circle-arrow {
   width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(20, 20, 20, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
   font-family: "Space Mono", monospace;
   font-size: 0.95rem;
-  transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease, color 0.24s ease;
-}
-
-.footer-circle-arrow:hover,
-.footer-circle-arrow:active {
-  background: var(--white);
-  color: var(--black);
-  border-color: var(--white);
-  transform: translateY(-2px);
 }
 
 .copy-status {
