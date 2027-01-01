@@ -823,6 +823,18 @@ if (footerGlassStage) {
     footerGlassStage.classList.add("is-revealed");
   }
 
+  function updateFooterBackdropFade() {
+    if (!footerEl) return;
+    const vh = window.innerHeight || 1;
+    const sheetTop = footerGlassStage.getBoundingClientRect().top;
+    const overlap = Math.max(0, Math.min(1, (vh - sheetTop) / (vh * 0.72)));
+    footerEl.style.setProperty("--backdrop-fade", overlap.toFixed(3));
+  }
+
+  window.addEventListener("scroll", updateFooterBackdropFade, { passive: true });
+  window.addEventListener("resize", updateFooterBackdropFade, { passive: true });
+  updateFooterBackdropFade();
+
   footerGlassStage.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const rect = footerGlassStage.getBoundingClientRect();

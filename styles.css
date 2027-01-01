@@ -1704,18 +1704,22 @@ footer[id] {
    7. FROSTED GLASS CURTAIN FOOTER
    ========================================================= */
 .site-footer {
+  --backdrop-fade: 0;
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   background: #070707;
 }
 
 .footer-backdrop-band {
-  position: relative;
-  min-height: clamp(320px, 44vh, 460px);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5rem 2.5rem 6.5rem;
+  padding: 2.5rem;
   overflow: hidden;
 }
 
@@ -1727,8 +1731,8 @@ footer[id] {
   object-fit: cover;
   object-position: center 42%;
   filter: grayscale(100%) contrast(1.18) brightness(0.42);
-  opacity: 0.65;
-  transform: scale(1.04);
+  opacity: calc(0.65 - var(--backdrop-fade) * 0.42);
+  transform: scale(calc(1.04 + var(--backdrop-fade) * 0.04));
   pointer-events: none;
 }
 
@@ -1750,6 +1754,9 @@ footer[id] {
   text-align: center;
   gap: 0.9rem;
   max-width: 560px;
+  opacity: calc(1 - var(--backdrop-fade) * 1.15);
+  transform: translate3d(0, calc(var(--backdrop-fade) * -18px), 0) scale(calc(1 - var(--backdrop-fade) * 0.04));
+  will-change: opacity, transform;
 }
 
 .footer-prompt-title {
@@ -1833,14 +1840,14 @@ footer[id] {
 
   position: relative;
   z-index: 3;
-  margin-top: -3.25rem;
-  padding: 3.25rem 2.5rem max(5.75rem, calc(env(safe-area-inset-bottom) + 4.75rem));
+  margin-top: -1px;
+  padding: 3.5rem 2.5rem max(5.75rem, calc(env(safe-area-inset-bottom) + 4.75rem));
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   background: linear-gradient(
     180deg,
-    rgba(24, 24, 24, 0.56) 0%,
-    rgba(12, 12, 12, 0.78) 65%,
-    rgba(8, 8, 8, 0.9) 100%
+    rgba(22, 22, 22, 0.5) 0%,
+    rgba(12, 12, 12, 0.78) 62%,
+    rgba(8, 8, 8, 0.92) 100%
   );
   backdrop-filter: blur(30px) saturate(140%);
   -webkit-backdrop-filter: blur(30px) saturate(140%);
@@ -1848,17 +1855,7 @@ footer[id] {
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 -24px 64px rgba(0, 0, 0, 0.72);
   overflow: hidden;
-  transform: translate3d(0, 26px, 0);
-  opacity: 0.84;
-  transition:
-    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.6s ease,
-    border-color 0.35s ease;
-}
-
-.footer-glass-stage.is-revealed {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
+  transition: border-color 0.35s ease;
 }
 
 .footer-glass-stage:hover,
@@ -1940,6 +1937,14 @@ footer[id] {
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2.5rem;
   padding: 2.5rem 0 2rem;
+}
+
+.footer-col-work {
+  grid-column: 2;
+}
+
+.footer-col-connect {
+  grid-column: 3;
 }
 
 .footer-links-col {
@@ -2213,18 +2218,6 @@ footer[id] {
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.55);
   display: inline-block;
-}
-
-.footer-back-top {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.8rem;
-  font-weight: 500;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.footer-back-top:hover {
-  color: var(--white);
-  transform: translateY(-2px);
 }
 
 /* =========================================================
@@ -2532,6 +2525,11 @@ footer[id] {
     gap: 1.75rem;
   }
 
+  .footer-col-work,
+  .footer-col-connect {
+    grid-column: auto;
+  }
+
   .hero-overlay-grid {
     grid-template-columns: 1fr;
     gap: 1.35rem;
@@ -2570,7 +2568,7 @@ footer[id] {
   }
 
   .footer-backdrop-band {
-    padding: 4rem 1.25rem 5.5rem;
+    padding: 2rem 1.25rem;
   }
 
   .footer-glass-stage {
