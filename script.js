@@ -594,7 +594,7 @@ function isFooterReached() {
   const target = footerThanksEl || footerEl;
   const rect = target.getBoundingClientRect();
   const footerRect = footerEl.getBoundingClientRect();
-  return rect.top <= window.innerHeight * 0.92 && footerRect.bottom > 0;
+  return rect.top <= window.innerHeight * 0.94 && footerRect.bottom > 0;
 }
 
 function updateActiveNavIcons() {
